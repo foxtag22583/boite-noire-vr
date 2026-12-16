@@ -1,5 +1,21 @@
 {
-  "humeur": "amour",
-  "reglages": {},
+  "humeur": "colere",
+  "reglages": {
+    "secousse": 1,
+    "distorsion": 1,
+    "agitation": 3,
+    "vitesse": 3,
+    "chaos": 1,
+    "respiration": 40,
+    "amplitude": 0.25,
+    "aretes": 1,
+    "grille": 0.6,
+    "taille": 4,
+    "lumiere": 1.6,
+    "volume": 0.6,
+    "clarte": 0.85,
+    "souffle": 0.8,
+    "transition": 2
+  },
   "code": "afdb940"
 }
