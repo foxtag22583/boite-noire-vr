@@ -136,7 +136,7 @@ const boxMat = new THREE.ShaderMaterial({
         float k1=1.0-abs(snoise(vec3(cp,uTime*0.35)));
         float k2=1.0-abs(snoise(vec3(cp*1.7+3.0,uTime*0.42)));
         float caus=pow(k1*k2,6.0);
-        c+=mix(uB,vec3(0.8,1.0,1.0),0.5)*caus*floorM*uEau*1.2*exp(-dist*0.08);
+        c+=mix(uB,vec3(0.8,1.0,1.0),0.5)*caus*floorM*uEau*0.6*exp(-dist*0.08);
       }
       c+=ce;
       a=max(a,clamp(edge*uEdge*1.5,0.0,1.0));
@@ -183,26 +183,57 @@ const ocean = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 32), oceanMat);
 ocean.renderOrder = -2; ocean.frustumCulled = false;
 scene.add(ocean);
 
-// Rayons de lumière qui descendent de la surface
+// Rayons de lumière : des puits de lumière parallèles qui tombent du soleil,
+// se balancent doucement et s'allument ou s'éteignent comme sous la houle.
+const SUN = new THREE.Vector3(0.25, 1, -0.15).normalize();
+const RAYS = 34;
+const rayGeo = new THREE.CylinderGeometry(1, 1, 1, 20, 1, true);
+const raySeed = new Float32Array(RAYS);
 const rayMat = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   uniforms: { ...U, uI: { value: 0 } },
-  vertexShader: /* glsl */`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-  fragmentShader: /* glsl */`
-    uniform float uI,uTime; varying vec2 vUv;
+  vertexShader: /* glsl */`
+    attribute float rseed; uniform float uTime; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vS;
     void main(){
-      float x=1.0-abs(vUv.x-0.5)*2.0;
-      float a=x*x*pow(vUv.y,1.6)*uI*(0.75+0.25*sin(uTime*0.5+vUv.y*4.0));
-      gl_FragColor=vec4(vec3(0.75,0.95,1.0)*a,1.0);
+      vUv=uv; vS=rseed;
+      vec3 p=position;
+      // balancement : le bas bouge, le haut reste accroché à la surface
+      float sw=(0.5-p.y);
+      p.x+=sw*0.05*sin(uTime*0.23+rseed*17.0);
+      p.z+=sw*0.05*cos(uTime*0.19+rseed*11.0);
+      vec4 w=modelMatrix*instanceMatrix*vec4(p,1.0); vW=w.xyz;
+      vN=normalize(mat3(modelMatrix*instanceMatrix)*normal);
+      gl_Position=projectionMatrix*viewMatrix*w;
+    }`,
+  fragmentShader: /* glsl */`
+    uniform float uI,uTime; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vS;
+    void main(){
+      vec3 V=normalize(cameraPosition-vW);
+      float core=pow(abs(dot(normalize(vN),V)),2.5);
+      float along=smoothstep(0.0,0.55,vUv.y)*(0.55+0.45*vUv.y);
+      float f1=sin(uTime*0.31+vS*23.0), f2=sin(uTime*0.17+vS*7.0);
+      float life=smoothstep(-0.3,0.9,f1*0.6+f2*0.4);
+      float streak=0.8+0.2*sin(vUv.y*40.0-uTime*0.8+vS*9.0);
+      float a=core*along*life*streak*uI;
+      gl_FragColor=vec4(vec3(0.78,0.96,1.0)*a,1.0);
     }`,
 });
-const rays = [];
-for (let i = 0; i < 7; i++) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8 + Math.random() * 1.4, 26), rayMat);
-  const ang = Math.random() * Math.PI * 2, rad = 1.5 + Math.random() * 6;
-  m.userData = { x: Math.cos(ang) * rad, z: Math.sin(ang) * rad, ph: Math.random() * 6, ry: Math.random() * Math.PI };
-  scene.add(m); rays.push(m);
+const rays = new THREE.InstancedMesh(rayGeo, rayMat, RAYS);
+{
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), SUN);
+  for (let i = 0; i < RAYS; i++) {
+    const rad = Math.pow(Math.random(), 0.7) * 8, ang = Math.random() * Math.PI * 2;
+    const hit = new THREE.Vector3(Math.cos(ang) * rad, 0, Math.sin(ang) * rad);
+    const center = hit.addScaledVector(SUN, 9);
+    const w = 0.25 + Math.random() * 0.5;
+    m.compose(center, q, new THREE.Vector3(w, 30, w));
+    rays.setMatrixAt(i, m);
+    raySeed[i] = Math.random();
+  }
 }
+rayGeo.setAttribute('rseed', new THREE.InstancedBufferAttribute(raySeed, 1));
+rays.frustumCulled = false;
+scene.add(rays);
 
 // Bulles qui remontent par grappes, de temps en temps
 const BMAX = 420;
@@ -421,12 +452,8 @@ function frame() {
   pGeo.setDrawRange(0, Math.floor(PMAX * cur.particules));
   ocean.visible = cur.eau > 0.01;
   bMat.uniforms.uBul.value = cur.bulles * cur.eau; bubbles.visible = cur.bulles * cur.eau > 0.01;
-  rayMat.uniforms.uI.value = cur.eau * 0.28 * (0.5 + 0.5 * cur.lumiere);
-  rays.forEach(m => {
-    const d = m.userData; m.visible = cur.eau > 0.01;
-    m.position.set(d.x + Math.sin(t * 0.07 + d.ph) * 0.8, 10, d.z + Math.cos(t * 0.05 + d.ph) * 0.8);
-    m.rotation.set(0.12 * Math.sin(t * 0.04 + d.ph), d.ry + t * 0.01, 0.1);
-  });
+  rayMat.uniforms.uI.value = cur.eau * 0.22 * (0.5 + 0.5 * cur.lumiere);
+  rays.visible = cur.eau > 0.01;
   pMat.uniforms.uRise.value = rise; pMat.uniforms.uSpin.value = spin;
   pMat.uniforms.uChaosT.value = chaosT; pMat.uniforms.uChaos.value = cur.chaos;
   pMat.uniforms.uPt.value = cur.taillePart;
