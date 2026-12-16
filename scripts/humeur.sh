@@ -10,7 +10,7 @@ HUMEUR="${1:?humeur manquante (vide, calme, joie, tristesse, colere, peur, anxie
 REGLAGES="${2:-{\}}"
 JSON=$(jq -n --arg h "$HUMEUR" --argjson r "$REGLAGES" '{humeur:$h, reglages:$r}')
 SHA=$(gh api "repos/$REPO/contents/state.json" --jq .sha 2>/dev/null || true)
-ARGS=(-X PUT "repos/$REPO/contents/state.json" -f message="humeur : $HUMEUR" -f content="$(printf '%s\n' "$JSON" | base64 -w0)")
+ARGS=(-X PUT "repos/$REPO/contents/state.json" -f message="mise à jour" -f content="$(printf '%s\n' "$JSON" | base64 -w0)")
 [ -n "$SHA" ] && ARGS+=(-f sha="$SHA")
 gh api "${ARGS[@]}" --jq '.commit.sha' >/dev/null
 echo "Humeur envoyée : $JSON"
