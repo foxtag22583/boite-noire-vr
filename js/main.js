@@ -8,7 +8,7 @@ import { createLink } from './link.js';
 // ---------------------------------------------------------------------------
 const NUM_KEYS = ['lumiere', 'brume', 'taille', 'aretes', 'grille', 'orbeTaille', 'respiration',
   'amplitude', 'distorsion', 'agitation', 'anneaux', 'particules', 'vitesse', 'taillePart',
-  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle'];
+  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse'];
 const COL_KEYS = ['couleurA', 'couleurB', 'fond'];
 
 const clampMap = {
@@ -16,7 +16,7 @@ const clampMap = {
   orbeTaille: [0.2, 2], respiration: [2, 40], amplitude: [0, 0.4], distorsion: [0, 1],
   agitation: [0, 3], anneaux: [0, 1], particules: [0, 1], vitesse: [0, 3], taillePart: [0.3, 3],
   monte: [-1, 1], tourbillon: [0, 1], chaos: [0, 1], note: [30, 220], volume: [0, 1],
-  clarte: [0, 1], souffle: [0, 1],
+  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1],
 };
 
 function sanitize(p) {
@@ -250,7 +250,7 @@ scene.add(particles);
 // ---------------------------------------------------------------------------
 const audio = createAudio(ORB_POS);
 const clock = new THREE.Clock();
-let breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
+let flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
 const tmp = new THREE.Color();
 
 function frame() {
@@ -278,8 +278,15 @@ function frame() {
   pMat.uniforms.uHalf.value.set(bw, bh, bw);
 
   const b = Math.sin(breath);
+  // secousse : tremblement de l'orbe, lumière qui vacille, éclairs sur les murs
+  const sx = cur.secousse;
+  flash = Math.max(0, flash - dt * 6);
+  if (sx > 0.05 && Math.random() < dt * sx * 2.5) flash = 0.6 + Math.random() * 0.8;
+  const flick = 1 + sx * (0.35 * Math.sin(t * 23.0) * Math.sin(t * 7.3) + flash);
+  orb.position.set(ORB_POS.x + sx * 0.06 * Math.sin(t * 41), ORB_POS.y + sx * 0.05 * Math.sin(t * 37 + 1), ORB_POS.z);
+  orb.rotation.set(t * 0.3 * sx, t * 0.7 * sx, 0);
   const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b);
-  U.uTime.value = t; U.uLum.value = cur.lumiere; U.uFog.value = cur.brume; U.uFade.value = fade;
+  U.uTime.value = t; U.uLum.value = cur.lumiere * flick; U.uFog.value = cur.brume; U.uFade.value = fade;
   U.uOrbR.value = r;
   orbMat.uniforms.uNoiseT.value = noiseT; orbMat.uniforms.uDist.value = cur.distorsion;
   orbMat.uniforms.uScale.value = r;

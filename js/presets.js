@@ -31,6 +31,7 @@
 //   volume       0 à 1
 //   clarte       0 à 1     son sourd (0) ou brillant (1)
 //   souffle      0 à 1     souffle de vent
+//   secousse     0 à 1     tremblement, lumière qui vacille, éclairs, son saturé
 // Transition
 //   transition   secondes  durée du passage vers cette humeur
 
@@ -40,7 +41,7 @@ export const PRESETS = {
     lumiere: 0.35, brume: 0.4, taille: 8, aretes: 0.15, grille: 0.05,
     orbeTaille: 0.35, respiration: 6, amplitude: 0.06, distorsion: 0.1, agitation: 0.2, anneaux: 0,
     particules: 0.25, vitesse: 0.2, taillePart: 1, monte: 0.1, tourbillon: 0.1, chaos: 0.1,
-    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2,
+    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0,
     transition: 8,
   },
   calme: {
@@ -48,7 +49,7 @@ export const PRESETS = {
     lumiere: 0.8, brume: 0.35, taille: 10, aretes: 0.1, grille: 0,
     orbeTaille: 0.6, respiration: 5, amplitude: 0.12, distorsion: 0.15, agitation: 0.25, anneaux: 0.3,
     particules: 0.55, vitesse: 0.25, taillePart: 1.2, monte: 0.2, tourbillon: 0.35, chaos: 0.05,
-    note: 65.41, accord: 'majeur7', volume: 0.35, clarte: 0.3, souffle: 0.25,
+    note: 65.41, accord: 'majeur7', volume: 0.35, clarte: 0.3, souffle: 0.25, secousse: 0,
     transition: 10,
   },
   joie: {
@@ -56,7 +57,7 @@ export const PRESETS = {
     lumiere: 1.4, brume: 0.15, taille: 12, aretes: 0.3, grille: 0.1,
     orbeTaille: 0.8, respiration: 16, amplitude: 0.15, distorsion: 0.35, agitation: 1.2, anneaux: 0.7,
     particules: 0.9, vitesse: 1.1, taillePart: 1.4, monte: 0.8, tourbillon: 0.5, chaos: 0.3,
-    note: 98, accord: 'majeur', volume: 0.4, clarte: 0.75, souffle: 0.1,
+    note: 98, accord: 'majeur', volume: 0.4, clarte: 0.75, souffle: 0.1, secousse: 0,
     transition: 6,
   },
   tristesse: {
@@ -64,23 +65,23 @@ export const PRESETS = {
     lumiere: 0.45, brume: 0.7, taille: 7, aretes: 0.05, grille: 0,
     orbeTaille: 0.45, respiration: 4, amplitude: 0.08, distorsion: 0.1, agitation: 0.15, anneaux: 0,
     particules: 0.7, vitesse: 0.35, taillePart: 0.9, monte: -0.8, tourbillon: 0, chaos: 0.05,
-    note: 55, accord: 'mineur', volume: 0.3, clarte: 0.15, souffle: 0.35,
+    note: 55, accord: 'mineur', volume: 0.3, clarte: 0.15, souffle: 0.35, secousse: 0,
     transition: 12,
   },
   colere: {
     couleurA: '#ff2a12', couleurB: '#ff9a3c', fond: '#140200',
-    lumiere: 1.3, brume: 0.3, taille: 5, aretes: 0.6, grille: 0.2,
-    orbeTaille: 0.65, respiration: 30, amplitude: 0.1, distorsion: 0.9, agitation: 2.2, anneaux: 0.4,
-    particules: 1, vitesse: 2.2, taillePart: 1.1, monte: 0.5, tourbillon: 0.9, chaos: 0.9,
-    note: 46.25, accord: 'tension', volume: 0.5, clarte: 0.6, souffle: 0.5,
-    transition: 4,
+    lumiere: 1.5, brume: 0.3, taille: 4.2, aretes: 0.9, grille: 0.5,
+    orbeTaille: 0.65, respiration: 34, amplitude: 0.18, distorsion: 1, agitation: 2.8, anneaux: 0.4,
+    particules: 1, vitesse: 2.8, taillePart: 1.3, monte: 0.5, tourbillon: 1, chaos: 1,
+    note: 43.65, accord: 'tension', volume: 0.55, clarte: 0.8, souffle: 0.7, secousse: 0.85,
+    transition: 3,
   },
   peur: {
     couleurA: '#7d1fff', couleurB: '#d0d6ff', fond: '#04000a',
     lumiere: 0.3, brume: 0.85, taille: 4.5, aretes: 0.25, grille: 0,
     orbeTaille: 0.3, respiration: 24, amplitude: 0.2, distorsion: 0.6, agitation: 1.5, anneaux: 0,
     particules: 0.4, vitesse: 0.9, taillePart: 0.7, monte: 0, tourbillon: 0.2, chaos: 0.8,
-    note: 41.2, accord: 'tension', volume: 0.4, clarte: 0.25, souffle: 0.6,
+    note: 41.2, accord: 'tension', volume: 0.4, clarte: 0.25, souffle: 0.6, secousse: 0.3,
     transition: 6,
   },
   anxiete: {
@@ -88,7 +89,7 @@ export const PRESETS = {
     lumiere: 0.7, brume: 0.5, taille: 5.5, aretes: 0.45, grille: 0.35,
     orbeTaille: 0.5, respiration: 22, amplitude: 0.07, distorsion: 0.45, agitation: 1.8, anneaux: 0.5,
     particules: 0.8, vitesse: 1.4, taillePart: 0.6, monte: 0, tourbillon: 0.6, chaos: 0.6,
-    note: 73.42, accord: 'tension', volume: 0.35, clarte: 0.5, souffle: 0.4,
+    note: 73.42, accord: 'tension', volume: 0.35, clarte: 0.5, souffle: 0.4, secousse: 0,
     transition: 6,
   },
   emerveillement: {
@@ -96,7 +97,7 @@ export const PRESETS = {
     lumiere: 1.1, brume: 0.2, taille: 18, aretes: 0, grille: 0,
     orbeTaille: 0.7, respiration: 7, amplitude: 0.1, distorsion: 0.25, agitation: 0.5, anneaux: 0.9,
     particules: 1, vitesse: 0.4, taillePart: 1.6, monte: 0.35, tourbillon: 0.7, chaos: 0.1,
-    note: 82.41, accord: 'suspendu', volume: 0.4, clarte: 0.7, souffle: 0.15,
+    note: 82.41, accord: 'suspendu', volume: 0.4, clarte: 0.7, souffle: 0.15, secousse: 0,
     transition: 10,
   },
   amour: {
@@ -104,7 +105,7 @@ export const PRESETS = {
     lumiere: 1.0, brume: 0.3, taille: 9, aretes: 0.05, grille: 0,
     orbeTaille: 0.7, respiration: 10, amplitude: 0.18, distorsion: 0.2, agitation: 0.4, anneaux: 0.5,
     particules: 0.7, vitesse: 0.5, taillePart: 1.5, monte: 0.4, tourbillon: 0.3, chaos: 0.1,
-    note: 69.3, accord: 'majeur7', volume: 0.4, clarte: 0.45, souffle: 0.1,
+    note: 69.3, accord: 'majeur7', volume: 0.4, clarte: 0.45, souffle: 0.1, secousse: 0,
     transition: 8,
   },
   nostalgie: {
@@ -112,7 +113,7 @@ export const PRESETS = {
     lumiere: 0.65, brume: 0.55, taille: 8, aretes: 0.1, grille: 0,
     orbeTaille: 0.5, respiration: 6, amplitude: 0.1, distorsion: 0.12, agitation: 0.25, anneaux: 0.2,
     particules: 0.6, vitesse: 0.25, taillePart: 1.8, monte: 0.15, tourbillon: 0.15, chaos: 0.2,
-    note: 58.27, accord: 'mineur7', volume: 0.35, clarte: 0.3, souffle: 0.3,
+    note: 58.27, accord: 'mineur7', volume: 0.35, clarte: 0.3, souffle: 0.3, secousse: 0,
     transition: 10,
   },
 };

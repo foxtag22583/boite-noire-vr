@@ -5,7 +5,7 @@ import { Vector3, Quaternion } from 'three';
 // et une réverbération longue pour donner la taille de la pièce.
 
 export function createAudio(orbPos) {
-  let ctx = null, master, filter, trem, voices = [], noiseGain, panner, wet, dry;
+  let ctx = null, shaperDry, shaperWet, master, filter, trem, voices = [], noiseGain, panner, wet, dry;
   let chord = { note: 55, intervals: [0, 7, 12, 19], transition: 8 };
 
   function impulse(seconds) {
@@ -36,7 +36,14 @@ export function createAudio(orbPos) {
       positionX: orbPos.x, positionY: orbPos.y, positionZ: orbPos.z });
     panner.connect(dry); panner.connect(verb);
 
-    trem = ctx.createGain(); trem.gain.value = 1; trem.connect(panner);
+    trem = ctx.createGain(); trem.gain.value = 1;
+    // saturation dosée par « secousse »
+    shaperDry = ctx.createGain(); shaperWet = ctx.createGain(); shaperWet.gain.value = 0;
+    const shaper = ctx.createWaveShaper(); const curve = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(x * 6) * 0.6; }
+    shaper.curve = curve; shaper.oversample = '2x';
+    trem.connect(shaperDry); trem.connect(shaper); shaper.connect(shaperWet);
+    shaperDry.connect(panner); shaperWet.connect(panner);
     filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.Q.value = 0.8; filter.frequency.value = 400;
     filter.connect(trem);
 
@@ -80,6 +87,11 @@ export function createAudio(orbPos) {
     filter.frequency.setTargetAtTime(150 + p.clarte * p.clarte * 4200, now, 0.4);
     trem.gain.setTargetAtTime(1 - 0.25 * (0.5 - 0.5 * breath), now, 0.08);
     noiseGain.gain.setTargetAtTime(p.souffle * 0.12 * (0.8 + 0.2 * breath), now, 0.3);
+    const sx = p.secousse || 0;
+    shaperWet.gain.setTargetAtTime(sx * 0.9, now, 0.3);
+    shaperDry.gain.setTargetAtTime(1 - sx * 0.5, now, 0.3);
+    if (sx > 0.05) voices.forEach(oscs => oscs.forEach((o, j) =>
+      o.detune.setTargetAtTime((j ? 5 : -5) + (Math.random() - 0.5) * 60 * sx, now, 0.05)));
 
     const l = ctx.listener;
     const pos = cam.getWorldPosition(_v);
