@@ -8,7 +8,7 @@ import { createLink } from './link.js';
 // ---------------------------------------------------------------------------
 const NUM_KEYS = ['lumiere', 'brume', 'taille', 'aretes', 'grille', 'orbeTaille', 'respiration',
   'amplitude', 'distorsion', 'agitation', 'anneaux', 'particules', 'vitesse', 'taillePart',
-  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse'];
+  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse', 'eau', 'bulles'];
 const COL_KEYS = ['couleurA', 'couleurB', 'fond'];
 
 const clampMap = {
@@ -16,7 +16,7 @@ const clampMap = {
   orbeTaille: [0.2, 2], respiration: [2, 40], amplitude: [0, 0.4], distorsion: [0, 1],
   agitation: [0, 3], anneaux: [0, 1], particules: [0, 1], vitesse: [0, 3], taillePart: [0.3, 3],
   monte: [-1, 1], tourbillon: [0, 1], chaos: [0, 1], note: [30, 220], volume: [0, 1],
-  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1],
+  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1], eau: [0, 1], bulles: [0, 1],
 };
 
 function sanitize(p) {
@@ -99,7 +99,7 @@ const U = {
   uTime: { value: 0 },
   uA: { value: curCol.couleurA }, uB: { value: curCol.couleurB }, uFond: { value: curCol.fond },
   uLum: { value: 1 }, uFog: { value: 0.3 }, uFade: { value: 0 },
-  uOrb: { value: ORB_POS }, uOrbR: { value: 0.5 },
+  uOrb: { value: ORB_POS }, uOrbR: { value: 0.5 }, uEau: { value: 0 },
 };
 
 // --- La boîte : un seul shader pour murs, sol, plafond, arêtes et grille ----
@@ -109,31 +109,145 @@ const boxMat = new THREE.ShaderMaterial({
   vertexShader: /* glsl */`
     varying vec3 vW;
     void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-  fragmentShader: /* glsl */`
-    uniform vec3 uA,uB,uFond,uOrb,uHalf; uniform float uLum,uFog,uFade,uEdge,uGrid,uOrbR,uTime;
+  transparent: true, depthWrite: false,
+  fragmentShader: NOISE + /* glsl */`
+    uniform vec3 uA,uB,uFond,uOrb,uHalf; uniform float uLum,uFog,uFade,uEdge,uGrid,uOrbR,uTime,uEau;
     varying vec3 vW;
     void main(){
       vec3 c=uFond*0.55;
       float d=distance(vW,uOrb);
       c+=uA*uLum*(0.32*uOrbR)/(0.35+d*d*0.6);
       vec3 q=uHalf-vec3(abs(vW.x), abs(vW.y-uHalf.y), abs(vW.z));
-      vec3 s=1.0-smoothstep(0.0,0.035,q);
+      vec3 s=1.0-smoothstep(0.0,0.02+0.004*length(vW-cameraPosition),q);
       float edge=max(max(s.x*s.y,s.y*s.z),s.x*s.z);
-      c+=uB*edge*uEdge*0.9;
+      vec3 ce=uB*edge*uEdge*0.9;
       vec3 g3=abs(fract(vW*2.0)-0.5)/fwidth(vW*2.0);
       float line=1.0-min(min(g3.x,g3.y),g3.z);
       float grid=clamp(line,0.0,1.0)*(0.6+0.4*sin(uTime*0.7+vW.y*1.3));
       c+=mix(uA,uB,0.5)*grid*uGrid*0.22;
       float dist=length(vW-cameraPosition);
       c*=exp(-uFog*uFog*dist*0.55);
-      gl_FragColor=vec4(c*uFade,1.0);
+      ce*=exp(-uFog*uFog*dist*0.55*(1.0-0.8*uEau));
+      // sous l'eau : murs presque transparents, caustiques sur le sol
+      float floorM=1.0-smoothstep(0.0,0.05,vW.y);
+      float a=mix(1.0,mix(0.05,0.16,floorM),uEau);
+      if(uEau>0.01){
+        vec2 cp=vW.xz*1.3;
+        float k1=1.0-abs(snoise(vec3(cp,uTime*0.35)));
+        float k2=1.0-abs(snoise(vec3(cp*1.7+3.0,uTime*0.42)));
+        float caus=pow(k1*k2,6.0);
+        c+=mix(uB,vec3(0.8,1.0,1.0),0.5)*caus*floorM*uEau*1.2*exp(-dist*0.08);
+      }
+      c+=ce;
+      a=max(a,clamp(edge*uEdge*1.5,0.0,1.0));
+      gl_FragColor=vec4(c*uFade,a);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`,
 });
 boxMat.extensions = { derivatives: true };
 const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), boxMat);
+box.renderOrder = -1;
 scene.add(box);
+
+// --- L'océan autour de la boîte (mode « eau ») ------------------------------
+const oceanMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false,
+  uniforms: U,
+  vertexShader: /* glsl */`
+    varying vec3 vW;
+    void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: NOISE + /* glsl */`
+    uniform vec3 uA,uB; uniform float uEau,uFade,uTime,uLum; varying vec3 vW;
+    void main(){
+      vec3 d=normalize(vW-cameraPosition); float y=d.y;
+      vec3 deep=vec3(0.0,0.008,0.02);
+      vec3 mid=mix(vec3(0.01,0.14,0.2),uA*0.18,0.35);
+      vec3 c=mix(deep,mid,smoothstep(-0.9,0.05,y));
+      c=mix(c,mid*2.2,smoothstep(0.05,0.7,y));
+      if(y>0.2){
+        vec2 uv=d.xz/max(y,0.2)*3.0;
+        float r=snoise(vec3(uv*0.5,uTime*0.12))*0.5+snoise(vec3(uv*1.3,uTime*0.2))*0.3;
+        float win=smoothstep(0.35,0.95,y);
+        c+=vec3(0.65,0.92,1.0)*win*(0.35+0.3*r);
+        c+=vec3(1.0,0.98,0.9)*pow(max(dot(d,normalize(vec3(0.25,1.0,-0.15))),0.0),30.0)*1.2;
+      }
+      // lueur très faible des profondeurs
+      c+=uA*0.03*smoothstep(-0.2,-1.0,y)*(0.6+0.4*snoise(vec3(d.xz*3.0,uTime*0.05)));
+      gl_FragColor=vec4(c*uEau*uFade*(0.6+0.4*uLum),1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+});
+const ocean = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 32), oceanMat);
+ocean.renderOrder = -2; ocean.frustumCulled = false;
+scene.add(ocean);
+
+// Rayons de lumière qui descendent de la surface
+const rayMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { ...U, uI: { value: 0 } },
+  vertexShader: /* glsl */`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: /* glsl */`
+    uniform float uI,uTime; varying vec2 vUv;
+    void main(){
+      float x=1.0-abs(vUv.x-0.5)*2.0;
+      float a=x*x*pow(vUv.y,1.6)*uI*(0.75+0.25*sin(uTime*0.5+vUv.y*4.0));
+      gl_FragColor=vec4(vec3(0.75,0.95,1.0)*a,1.0);
+    }`,
+});
+const rays = [];
+for (let i = 0; i < 7; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8 + Math.random() * 1.4, 26), rayMat);
+  const ang = Math.random() * Math.PI * 2, rad = 1.5 + Math.random() * 6;
+  m.userData = { x: Math.cos(ang) * rad, z: Math.sin(ang) * rad, ph: Math.random() * 6, ry: Math.random() * Math.PI };
+  scene.add(m); rays.push(m);
+}
+
+// Bulles qui remontent par grappes, de temps en temps
+const BMAX = 420;
+const bGeo = new THREE.BufferGeometry();
+const bPos = new Float32Array(BMAX * 3), bSeed = new Float32Array(BMAX * 4);
+const clusters = Array.from({ length: 9 }, () => {
+  let x, z; do { x = Math.random() * 2 - 1; z = Math.random() * 2 - 1; } while (Math.hypot(x, z) < 0.3);
+  return [x, z, Math.random() * 6.28];
+});
+for (let i = 0; i < BMAX; i++) {
+  const c = clusters[i % clusters.length];
+  bPos.set([c[0] + (Math.random() - 0.5) * 0.06, 0, c[1] + (Math.random() - 0.5) * 0.06], i * 3);
+  bSeed.set([c[2], Math.random(), Math.random(), Math.random()], i * 4);
+}
+bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+bGeo.setAttribute('seed', new THREE.BufferAttribute(bSeed, 4));
+const bMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { ...U, uHalf: pMat_half(), uBul: { value: 0 }, uPR: { value: renderer.getPixelRatio() } },
+  vertexShader: /* glsl */`
+    attribute vec4 seed; uniform vec3 uHalf; uniform float uTime,uBul,uPR; varying float vA;
+    void main(){
+      float sp=0.35+seed.z*0.5;
+      float y=-8.0+fract(seed.w+uTime*sp/22.0)*26.0;
+      vec3 w=vec3(position.x*uHalf.x*1.15, y, position.z*uHalf.z*1.15);
+      w.x+=sin(uTime*2.2+seed.w*40.0)*0.06; w.z+=cos(uTime*1.9+seed.y*40.0)*0.06;
+      float g=smoothstep(0.55,0.95,sin(uTime*0.22+seed.x)*0.5+0.5);
+      vA=g*uBul*smoothstep(18.0,10.0,y);
+      vec4 mv=viewMatrix*vec4(w,1.0);
+      gl_PointSize=min(60.0,(0.25+seed.y*0.9)*uPR*22.0/max(-mv.z,0.1));
+      gl_Position=projectionMatrix*mv;
+    }`,
+  fragmentShader: /* glsl */`
+    uniform float uFade; varying float vA;
+    void main(){
+      vec2 p=gl_PointCoord-0.5; float r=length(p);
+      float ring=smoothstep(0.5,0.42,r)*(0.15+0.85*smoothstep(0.28,0.44,r));
+      float spot=smoothstep(0.12,0.0,length(p-vec2(-0.15,-0.15)));
+      gl_FragColor=vec4(vec3(0.8,0.97,1.0)*(ring*0.7+spot)*vA*uFade,1.0);
+    }`,
+});
+function pMat_half() { return { value: new THREE.Vector3(4, 2, 4) }; }
+const bubbles = new THREE.Points(bGeo, bMat);
+bubbles.frustumCulled = false;
+scene.add(bubbles);
 
 // --- L'orbe ---------------------------------------------------------------
 const orbMat = new THREE.ShaderMaterial({
@@ -275,7 +389,9 @@ function frame() {
   orb.position.z = halo.position.z = ORB_POS.z; rings.forEach(m => { m.position.z = ORB_POS.z; });
   audio.setOrb(ORB_POS);
   boxMat.uniforms.uHalf.value.set(bw, bh, bw);
+  boxMat.uniforms.uEdge.value = cur.aretes; boxMat.uniforms.uGrid.value = cur.grille;
   pMat.uniforms.uHalf.value.set(bw, bh, bw);
+  bMat.uniforms.uHalf.value.set(bw, bh, bw);
 
   const b = Math.sin(breath);
   // secousse : tremblement de l'orbe, lumière qui vacille, éclairs sur les murs
@@ -286,7 +402,7 @@ function frame() {
   orb.position.set(ORB_POS.x + sx * 0.06 * Math.sin(t * 41), ORB_POS.y + sx * 0.05 * Math.sin(t * 37 + 1), ORB_POS.z);
   orb.rotation.set(t * 0.3 * sx, t * 0.7 * sx, 0);
   const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b);
-  U.uTime.value = t; U.uLum.value = cur.lumiere * flick; U.uFog.value = cur.brume; U.uFade.value = fade;
+  U.uTime.value = t; U.uLum.value = cur.lumiere * flick; U.uFog.value = cur.brume; U.uFade.value = fade; U.uEau.value = cur.eau;
   U.uOrbR.value = r;
   orbMat.uniforms.uNoiseT.value = noiseT; orbMat.uniforms.uDist.value = cur.distorsion;
   orbMat.uniforms.uScale.value = r;
@@ -303,6 +419,14 @@ function frame() {
   });
 
   pGeo.setDrawRange(0, Math.floor(PMAX * cur.particules));
+  ocean.visible = cur.eau > 0.01;
+  bMat.uniforms.uBul.value = cur.bulles * cur.eau; bubbles.visible = cur.bulles * cur.eau > 0.01;
+  rayMat.uniforms.uI.value = cur.eau * 0.28 * (0.5 + 0.5 * cur.lumiere);
+  rays.forEach(m => {
+    const d = m.userData; m.visible = cur.eau > 0.01;
+    m.position.set(d.x + Math.sin(t * 0.07 + d.ph) * 0.8, 10, d.z + Math.cos(t * 0.05 + d.ph) * 0.8);
+    m.rotation.set(0.12 * Math.sin(t * 0.04 + d.ph), d.ry + t * 0.01, 0.1);
+  });
   pMat.uniforms.uRise.value = rise; pMat.uniforms.uSpin.value = spin;
   pMat.uniforms.uChaosT.value = chaosT; pMat.uniforms.uChaos.value = cur.chaos;
   pMat.uniforms.uPt.value = cur.taillePart;

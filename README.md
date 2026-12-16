@@ -22,7 +22,7 @@ Tout passe par `state.json` dans ce dépôt :
 { "humeur": "tristesse", "reglages": { "lumiere": 0.8, "couleurA": "#4060ff", "transition": 15 } }
 ```
 
-- `humeur` : une des ambiances de `js/presets.js` (vide, calme, joie, tristesse, colere, peur,
+- `humeur` : une des ambiances de `js/presets.js` (vide, calme, sousleau, joie, tristesse, colere, peur,
   anxiete, emerveillement, amour, nostalgie).
 - `reglages` : n'importe quel paramètre à ajuster par-dessus (liste commentée dans `js/presets.js`).
 

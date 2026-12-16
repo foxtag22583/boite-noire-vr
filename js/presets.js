@@ -32,6 +32,9 @@
 //   clarte       0 à 1     son sourd (0) ou brillant (1)
 //   souffle      0 à 1     souffle de vent
 //   secousse     0 à 1     tremblement, lumière qui vacille, éclairs, son saturé
+// Monde autour
+//   eau          0 à 1     la boîte flotte sous l'eau : murs transparents, surface lumineuse, rayons, profondeur
+//   bulles       0 à 1     grappes de bulles qui remontent de temps en temps (avec eau)
 // Transition
 //   transition   secondes  durée du passage vers cette humeur
 
@@ -41,7 +44,7 @@ export const PRESETS = {
     lumiere: 0.35, brume: 0.4, taille: 8, aretes: 0.15, grille: 0.05,
     orbeTaille: 0.35, respiration: 6, amplitude: 0.06, distorsion: 0.1, agitation: 0.2, anneaux: 0,
     particules: 0.25, vitesse: 0.2, taillePart: 1, monte: 0.1, tourbillon: 0.1, chaos: 0.1,
-    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0,
+    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0,
     transition: 8,
   },
   calme: {
@@ -51,6 +54,14 @@ export const PRESETS = {
     particules: 0.55, vitesse: 0.25, taillePart: 1.2, monte: 0.2, tourbillon: 0.35, chaos: 0.05,
     note: 65.41, accord: 'majeur7', volume: 0.35, clarte: 0.3, souffle: 0.25, secousse: 0,
     transition: 10,
+  },
+  sousleau: {
+    couleurA: '#4fd6ff', couleurB: '#e0fbff', fond: '#01161f',
+    lumiere: 0.8, brume: 0.25, taille: 10, aretes: 0.9, grille: 0,
+    orbeTaille: 0.4, respiration: 5, amplitude: 0.1, distorsion: 0.15, agitation: 0.3, anneaux: 0.1,
+    particules: 0.35, vitesse: 0.2, taillePart: 0.8, monte: 0.1, tourbillon: 0.15, chaos: 0.15,
+    note: 61.74, accord: 'suspendu', volume: 0.35, clarte: 0.18, souffle: 0.35, secousse: 0, eau: 1, bulles: 0.8,
+    transition: 12,
   },
   joie: {
     couleurA: '#ffb020', couleurB: '#fff1a8', fond: '#120a00',

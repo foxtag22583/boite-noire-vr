@@ -7,7 +7,7 @@
 # Le casque voit le changement en 3 à 5 secondes.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-HUMEUR="${1:?humeur manquante (vide, calme, joie, tristesse, colere, peur, anxiete, emerveillement, amour, nostalgie)}"
+HUMEUR="${1:?humeur manquante (vide, calme, sousleau, joie, tristesse, colere, peur, anxiete, emerveillement, amour, nostalgie)}"
 REGLAGES="${2:-{\}}"
 jq -n --arg h "$HUMEUR" --argjson r "$REGLAGES" '{humeur:$h, reglages:$r}' > state.json
 git add state.json
