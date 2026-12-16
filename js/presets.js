@@ -1,0 +1,134 @@
+// Les ambiances de la boîte noire.
+// Chaque humeur est un jeu de réglages. La scène glisse en douceur d'un jeu à l'autre.
+//
+// Couleurs
+//   couleurA     couleur principale (orbe, lueur sur les murs, particules)
+//   couleurB     couleur secondaire (contour de l'orbe, anneaux, arêtes)
+//   fond         teinte très sombre des murs
+// Espace
+//   lumiere      0 à 2     intensité générale
+//   brume        0 à 1     brouillard qui avale le lointain
+//   taille       3 à 20    largeur de la boîte en mètres (petit = oppressant, grand = vaste)
+//   aretes       0 à 1     lueur des arêtes de la boîte
+//   grille       0 à 1     quadrillage lumineux sur les murs
+// Orbe (la forme devant toi)
+//   orbeTaille   0.2 à 2   rayon en mètres
+//   respiration  2 à 40    respirations par minute
+//   amplitude    0 à 0.4   ampleur de la respiration
+//   distorsion   0 à 1     surface lisse (0) ou tourmentée (1)
+//   agitation    0 à 3     vitesse à laquelle la surface bouge
+//   anneaux      0 à 1     anneaux lumineux autour de l'orbe
+// Particules
+//   particules   0 à 1     quantité
+//   vitesse      0 à 3     vitesse générale
+//   taillePart   0.3 à 3   taille des grains
+//   monte        -1 à 1    -1 tombent comme la pluie, 1 montent comme des braises
+//   tourbillon   0 à 1     rotation autour de toi
+//   chaos        0 à 1     tremblement désordonné
+// Son
+//   note         Hz        note grave de base (40 à 110 conseillé)
+//   accord       majeur, majeur7, mineur, mineur7, suspendu, quinte, tension
+//   volume       0 à 1
+//   clarte       0 à 1     son sourd (0) ou brillant (1)
+//   souffle      0 à 1     souffle de vent
+// Transition
+//   transition   secondes  durée du passage vers cette humeur
+
+export const PRESETS = {
+  vide: {
+    couleurA: '#8fa3ff', couleurB: '#ffffff', fond: '#05060a',
+    lumiere: 0.35, brume: 0.4, taille: 8, aretes: 0.15, grille: 0.05,
+    orbeTaille: 0.35, respiration: 6, amplitude: 0.06, distorsion: 0.1, agitation: 0.2, anneaux: 0,
+    particules: 0.25, vitesse: 0.2, taillePart: 1, monte: 0.1, tourbillon: 0.1, chaos: 0.1,
+    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2,
+    transition: 8,
+  },
+  calme: {
+    couleurA: '#3fd0c9', couleurB: '#b8fff3', fond: '#021012',
+    lumiere: 0.8, brume: 0.35, taille: 10, aretes: 0.1, grille: 0,
+    orbeTaille: 0.6, respiration: 5, amplitude: 0.12, distorsion: 0.15, agitation: 0.25, anneaux: 0.3,
+    particules: 0.55, vitesse: 0.25, taillePart: 1.2, monte: 0.2, tourbillon: 0.35, chaos: 0.05,
+    note: 65.41, accord: 'majeur7', volume: 0.35, clarte: 0.3, souffle: 0.25,
+    transition: 10,
+  },
+  joie: {
+    couleurA: '#ffb020', couleurB: '#fff1a8', fond: '#120a00',
+    lumiere: 1.4, brume: 0.15, taille: 12, aretes: 0.3, grille: 0.1,
+    orbeTaille: 0.8, respiration: 16, amplitude: 0.15, distorsion: 0.35, agitation: 1.2, anneaux: 0.7,
+    particules: 0.9, vitesse: 1.1, taillePart: 1.4, monte: 0.8, tourbillon: 0.5, chaos: 0.3,
+    note: 98, accord: 'majeur', volume: 0.4, clarte: 0.75, souffle: 0.1,
+    transition: 6,
+  },
+  tristesse: {
+    couleurA: '#3a5bd9', couleurB: '#9db4ff', fond: '#020412',
+    lumiere: 0.45, brume: 0.7, taille: 7, aretes: 0.05, grille: 0,
+    orbeTaille: 0.45, respiration: 4, amplitude: 0.08, distorsion: 0.1, agitation: 0.15, anneaux: 0,
+    particules: 0.7, vitesse: 0.35, taillePart: 0.9, monte: -0.8, tourbillon: 0, chaos: 0.05,
+    note: 55, accord: 'mineur', volume: 0.3, clarte: 0.15, souffle: 0.35,
+    transition: 12,
+  },
+  colere: {
+    couleurA: '#ff2a12', couleurB: '#ff9a3c', fond: '#140200',
+    lumiere: 1.3, brume: 0.3, taille: 5, aretes: 0.6, grille: 0.2,
+    orbeTaille: 0.65, respiration: 30, amplitude: 0.1, distorsion: 0.9, agitation: 2.2, anneaux: 0.4,
+    particules: 1, vitesse: 2.2, taillePart: 1.1, monte: 0.5, tourbillon: 0.9, chaos: 0.9,
+    note: 46.25, accord: 'tension', volume: 0.5, clarte: 0.6, souffle: 0.5,
+    transition: 4,
+  },
+  peur: {
+    couleurA: '#7d1fff', couleurB: '#d0d6ff', fond: '#04000a',
+    lumiere: 0.3, brume: 0.85, taille: 4.5, aretes: 0.25, grille: 0,
+    orbeTaille: 0.3, respiration: 24, amplitude: 0.2, distorsion: 0.6, agitation: 1.5, anneaux: 0,
+    particules: 0.4, vitesse: 0.9, taillePart: 0.7, monte: 0, tourbillon: 0.2, chaos: 0.8,
+    note: 41.2, accord: 'tension', volume: 0.4, clarte: 0.25, souffle: 0.6,
+    transition: 6,
+  },
+  anxiete: {
+    couleurA: '#d9e04a', couleurB: '#ffffff', fond: '#080a02',
+    lumiere: 0.7, brume: 0.5, taille: 5.5, aretes: 0.45, grille: 0.35,
+    orbeTaille: 0.5, respiration: 22, amplitude: 0.07, distorsion: 0.45, agitation: 1.8, anneaux: 0.5,
+    particules: 0.8, vitesse: 1.4, taillePart: 0.6, monte: 0, tourbillon: 0.6, chaos: 0.6,
+    note: 73.42, accord: 'tension', volume: 0.35, clarte: 0.5, souffle: 0.4,
+    transition: 6,
+  },
+  emerveillement: {
+    couleurA: '#9b5cff', couleurB: '#5ff2ff', fond: '#05021a',
+    lumiere: 1.1, brume: 0.2, taille: 18, aretes: 0, grille: 0,
+    orbeTaille: 0.7, respiration: 7, amplitude: 0.1, distorsion: 0.25, agitation: 0.5, anneaux: 0.9,
+    particules: 1, vitesse: 0.4, taillePart: 1.6, monte: 0.35, tourbillon: 0.7, chaos: 0.1,
+    note: 82.41, accord: 'suspendu', volume: 0.4, clarte: 0.7, souffle: 0.15,
+    transition: 10,
+  },
+  amour: {
+    couleurA: '#ff4f8b', couleurB: '#ffd1dc', fond: '#12030a',
+    lumiere: 1.0, brume: 0.3, taille: 9, aretes: 0.05, grille: 0,
+    orbeTaille: 0.7, respiration: 10, amplitude: 0.18, distorsion: 0.2, agitation: 0.4, anneaux: 0.5,
+    particules: 0.7, vitesse: 0.5, taillePart: 1.5, monte: 0.4, tourbillon: 0.3, chaos: 0.1,
+    note: 69.3, accord: 'majeur7', volume: 0.4, clarte: 0.45, souffle: 0.1,
+    transition: 8,
+  },
+  nostalgie: {
+    couleurA: '#e08a4f', couleurB: '#ffe2c2', fond: '#0d0703',
+    lumiere: 0.65, brume: 0.55, taille: 8, aretes: 0.1, grille: 0,
+    orbeTaille: 0.5, respiration: 6, amplitude: 0.1, distorsion: 0.12, agitation: 0.25, anneaux: 0.2,
+    particules: 0.6, vitesse: 0.25, taillePart: 1.8, monte: 0.15, tourbillon: 0.15, chaos: 0.2,
+    note: 58.27, accord: 'mineur7', volume: 0.35, clarte: 0.3, souffle: 0.3,
+    transition: 10,
+  },
+};
+
+export const ACCORDS = {
+  majeur: [0, 4, 7, 12],
+  majeur7: [0, 4, 7, 11],
+  mineur: [0, 3, 7, 12],
+  mineur7: [0, 3, 7, 10],
+  suspendu: [0, 5, 7, 14],
+  quinte: [0, 7, 12, 19],
+  tension: [0, 1, 6, 11],
+};
+
+// Fusionne un état reçu ({ humeur, reglages }) avec l'humeur de base.
+export function resolve(state) {
+  const base = PRESETS[state?.humeur] || PRESETS.vide;
+  return { ...base, ...(state?.reglages || {}) };
+}

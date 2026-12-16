@@ -1,0 +1,363 @@
+import * as THREE from 'three';
+import { PRESETS, ACCORDS, resolve } from './presets.js';
+import { createAudio } from './audio.js';
+import { createLink } from './link.js';
+
+// ---------------------------------------------------------------------------
+// Réglages courants (interpolés) et cibles
+// ---------------------------------------------------------------------------
+const NUM_KEYS = ['lumiere', 'brume', 'taille', 'aretes', 'grille', 'orbeTaille', 'respiration',
+  'amplitude', 'distorsion', 'agitation', 'anneaux', 'particules', 'vitesse', 'taillePart',
+  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle'];
+const COL_KEYS = ['couleurA', 'couleurB', 'fond'];
+
+const clampMap = {
+  lumiere: [0, 2], brume: [0, 1], taille: [3, 20], aretes: [0, 1], grille: [0, 1],
+  orbeTaille: [0.2, 2], respiration: [2, 40], amplitude: [0, 0.4], distorsion: [0, 1],
+  agitation: [0, 3], anneaux: [0, 1], particules: [0, 1], vitesse: [0, 3], taillePart: [0.3, 3],
+  monte: [-1, 1], tourbillon: [0, 1], chaos: [0, 1], note: [30, 220], volume: [0, 1],
+  clarte: [0, 1], souffle: [0, 1],
+};
+
+function sanitize(p) {
+  const out = { ...PRESETS.vide };
+  for (const k of NUM_KEYS) {
+    const v = Number(p[k]);
+    if (Number.isFinite(v)) out[k] = Math.min(clampMap[k][1], Math.max(clampMap[k][0], v));
+  }
+  for (const k of COL_KEYS) if (/^#[0-9a-f]{6}$/i.test(p[k] || '')) out[k] = p[k];
+  if (ACCORDS[p.accord]) out.accord = p.accord;
+  const t = Number(p.transition);
+  out.transition = Number.isFinite(t) ? Math.min(60, Math.max(0.5, t)) : 8;
+  return out;
+}
+
+const target = sanitize(PRESETS.vide);
+const cur = { ...target };
+const curCol = {}; const tgtCol = {};
+for (const k of COL_KEYS) { curCol[k] = new THREE.Color(target[k]); tgtCol[k] = new THREE.Color(target[k]); }
+
+function applyState(state) {
+  const p = sanitize(resolve(state));
+  Object.assign(target, p);
+  for (const k of COL_KEYS) tgtCol[k].set(p[k]);
+  audio.setChord(p.note, ACCORDS[p.accord], p.transition);
+  ui.humeur.textContent = state?.humeur || 'personnalisée';
+}
+
+// ---------------------------------------------------------------------------
+// Rendu
+// ---------------------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.xr.enabled = true;
+renderer.xr.setReferenceSpaceType('local-floor');
+renderer.xr.setFoveation(0.5);
+document.getElementById('scene').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.05, 100);
+camera.position.set(0, 1.6, 0);
+scene.add(camera);
+
+const EYE = 1.6;
+const ORB_POS = new THREE.Vector3(0, 1.45, -2.4);
+
+// Bruit simplex 3D (Ashima Arts, licence MIT)
+const NOISE = /* glsl */`
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;
+  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+
+const U = {
+  uTime: { value: 0 },
+  uA: { value: curCol.couleurA }, uB: { value: curCol.couleurB }, uFond: { value: curCol.fond },
+  uLum: { value: 1 }, uFog: { value: 0.3 }, uFade: { value: 0 },
+  uOrb: { value: ORB_POS }, uOrbR: { value: 0.5 },
+};
+
+// --- La boîte : un seul shader pour murs, sol, plafond, arêtes et grille ----
+const boxMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  uniforms: { ...U, uHalf: { value: new THREE.Vector3(4, 2, 4) }, uEdge: { value: 0.1 }, uGrid: { value: 0 } },
+  vertexShader: /* glsl */`
+    varying vec3 vW;
+    void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: /* glsl */`
+    uniform vec3 uA,uB,uFond,uOrb,uHalf; uniform float uLum,uFog,uFade,uEdge,uGrid,uOrbR,uTime;
+    varying vec3 vW;
+    void main(){
+      vec3 c=uFond*0.55;
+      float d=distance(vW,uOrb);
+      c+=uA*uLum*(0.32*uOrbR)/(0.35+d*d*0.6);
+      vec3 q=uHalf-vec3(abs(vW.x), abs(vW.y-uHalf.y), abs(vW.z));
+      vec3 s=1.0-smoothstep(0.0,0.035,q);
+      float edge=max(max(s.x*s.y,s.y*s.z),s.x*s.z);
+      c+=uB*edge*uEdge*0.9;
+      vec3 g3=abs(fract(vW*2.0)-0.5)/fwidth(vW*2.0);
+      float line=1.0-min(min(g3.x,g3.y),g3.z);
+      float grid=clamp(line,0.0,1.0)*(0.6+0.4*sin(uTime*0.7+vW.y*1.3));
+      c+=mix(uA,uB,0.5)*grid*uGrid*0.22;
+      float dist=length(vW-cameraPosition);
+      c*=exp(-uFog*uFog*dist*0.55);
+      gl_FragColor=vec4(c*uFade,1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+});
+boxMat.extensions = { derivatives: true };
+const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), boxMat);
+scene.add(box);
+
+// --- L'orbe ---------------------------------------------------------------
+const orbMat = new THREE.ShaderMaterial({
+  uniforms: { ...U, uNoiseT: { value: 0 }, uDist: { value: 0.1 }, uScale: { value: 0.5 } },
+  vertexShader: NOISE + /* glsl */`
+    uniform float uNoiseT,uDist,uScale; varying vec3 vW; varying float vN;
+    void main(){
+      vec3 n=normalize(position);
+      float a=snoise(n*1.4+vec3(0.0,uNoiseT,0.0));
+      float b=snoise(n*4.2+vec3(uNoiseT*1.3));
+      float disp=a*0.32*uDist+b*0.09*uDist*uDist;
+      vN=a*0.5+0.5;
+      vec3 p=n*(1.0+disp)*uScale;
+      vec4 w=modelMatrix*vec4(p,1.0); vW=w.xyz;
+      gl_Position=projectionMatrix*viewMatrix*w;
+    }`,
+  fragmentShader: /* glsl */`
+    uniform vec3 uA,uB; uniform float uLum,uFade,uFog; varying vec3 vW; varying float vN;
+    void main(){
+      vec3 N=normalize(cross(dFdx(vW),dFdy(vW)));
+      vec3 V=normalize(cameraPosition-vW);
+      float f=pow(1.0-abs(dot(N,V)),2.2);
+      vec3 core=uA*(0.25+0.55*vN);
+      vec3 c=mix(core,uB*1.3,f)*(0.35+uLum);
+      float dist=length(vW-cameraPosition);
+      c*=exp(-uFog*uFog*dist*0.35);
+      gl_FragColor=vec4(c*uFade,1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+});
+orbMat.extensions = { derivatives: true };
+const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 40), orbMat);
+orb.position.copy(ORB_POS);
+scene.add(orb);
+
+// Halo : un disque toujours tourné vers toi
+function radialTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.35)');
+  gr.addColorStop(0.6, 'rgba(255,255,255,0.08)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: radialTexture(), color: 0xffffff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true,
+}));
+halo.position.copy(ORB_POS);
+scene.add(halo);
+
+// Anneaux
+const rings = [];
+for (let i = 0; i < 3; i++) {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.006 + i * 0.002, 6, 160),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  m.position.copy(ORB_POS);
+  m.userData = { r: 1.6 + i * 0.45, tilt: [0.9, -0.5, 0.25][i], speed: [0.35, -0.22, 0.15][i] };
+  scene.add(m); rings.push(m);
+}
+
+// --- Particules ------------------------------------------------------------
+const PMAX = 7000;
+const pGeo = new THREE.BufferGeometry();
+const pos = new Float32Array(PMAX * 3); const seed = new Float32Array(PMAX * 4);
+for (let i = 0; i < PMAX; i++) {
+  pos.set([Math.random(), Math.random(), Math.random()], i * 3);
+  seed.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4);
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+pGeo.setAttribute('seed', new THREE.BufferAttribute(seed, 4));
+pGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1000);
+const pMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { ...U, uHalf: { value: new THREE.Vector3(4, 2, 4) }, uRise: { value: 0 }, uSpin: { value: 0 },
+    uChaosT: { value: 0 }, uChaos: { value: 0 }, uPt: { value: 1 }, uPR: { value: renderer.getPixelRatio() } },
+  vertexShader: /* glsl */`
+    attribute vec4 seed; uniform vec3 uHalf; uniform float uRise,uSpin,uChaosT,uChaos,uPt,uPR,uTime;
+    varying float vMix; varying float vA;
+    void main(){
+      vec3 p=position;
+      p.y=fract(p.y+uRise*(0.04+0.08*seed.x));
+      vec3 w=vec3((p.x-0.5)*2.0*uHalf.x, p.y*2.0*uHalf.y, (p.z-0.5)*2.0*uHalf.z);
+      float r=length(w.xz);
+      float ang=uSpin*(0.15+0.35*seed.y)/max(r,0.8);
+      float cs=cos(ang), sn=sin(ang);
+      w.xz=mat2(cs,sn,-sn,cs)*w.xz;
+      vec3 f=vec3(1.7,2.3,1.3)+seed.wzy*2.0;
+      w+=vec3(sin(uChaosT*f.x+seed.z*6.28),cos(uChaosT*f.y+seed.x*6.28),sin(uChaosT*f.z+seed.w*6.28))*0.35*uChaos;
+      vec4 mv=viewMatrix*modelMatrix*vec4(w,1.0);
+      float dist=-mv.z;
+      vA=smoothstep(0.25,0.9,dist)*smoothstep(0.0,0.08,p.y)*smoothstep(1.0,0.9,p.y);
+      vA*=0.55+0.45*sin(uTime*(0.6+seed.w*1.8)+seed.x*30.0);
+      vMix=seed.y;
+      gl_PointSize=min(48.0,uPt*(0.4+seed.w*1.1)*uPR*28.0/max(dist,0.1));
+      gl_Position=projectionMatrix*mv;
+    }`,
+  fragmentShader: /* glsl */`
+    uniform vec3 uA,uB; uniform float uLum,uFade,uFog; varying float vMix; varying float vA;
+    void main(){
+      vec2 d=gl_PointCoord-0.5; float r=length(d);
+      float a=smoothstep(0.5,0.0,r); a*=a;
+      vec3 c=mix(uA,uB,vMix*vMix)*(0.35+uLum*0.8);
+      gl_FragColor=vec4(c*a*vA*uFade,1.0);
+    }`,
+});
+const particles = new THREE.Points(pGeo, pMat);
+particles.frustumCulled = false;
+scene.add(particles);
+
+// ---------------------------------------------------------------------------
+// Animation
+// ---------------------------------------------------------------------------
+const audio = createAudio(ORB_POS);
+const clock = new THREE.Clock();
+let breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
+const tmp = new THREE.Color();
+
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  const t = clock.elapsedTime;
+
+  // glisse vers la cible
+  const k = 1 - Math.exp(-dt * 3 / target.transition);
+  for (const key of NUM_KEYS) cur[key] += (target[key] - cur[key]) * k;
+  for (const key of COL_KEYS) curCol[key].lerp(tmp.copy(tgtCol[key]), k);
+
+  fade = Math.min(1, fade + dt / 4);
+  breath += dt * cur.respiration / 60 * Math.PI * 2;
+  noiseT += dt * cur.agitation * 0.35;
+  rise += dt * cur.monte * cur.vitesse * 0.25;
+  spin += dt * cur.tourbillon * cur.vitesse * 0.6;
+  chaosT += dt * (0.3 + cur.vitesse);
+
+  const bw = cur.taille / 2, bh = Math.max(1.6, cur.taille * 0.28 + 1.1);
+  box.scale.set(cur.taille, bh * 2, cur.taille); box.position.y = bh;
+  ORB_POS.z = -Math.min(2.4, bw * 0.62);
+  orb.position.z = halo.position.z = ORB_POS.z; rings.forEach(m => { m.position.z = ORB_POS.z; });
+  audio.setOrb(ORB_POS);
+  boxMat.uniforms.uHalf.value.set(bw, bh, bw);
+  pMat.uniforms.uHalf.value.set(bw, bh, bw);
+
+  const b = Math.sin(breath);
+  const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b);
+  U.uTime.value = t; U.uLum.value = cur.lumiere; U.uFog.value = cur.brume; U.uFade.value = fade;
+  U.uOrbR.value = r;
+  orbMat.uniforms.uNoiseT.value = noiseT; orbMat.uniforms.uDist.value = cur.distorsion;
+  orbMat.uniforms.uScale.value = r;
+
+  halo.scale.setScalar(r * (5 + 1.5 * cur.lumiere));
+  halo.material.color.copy(curCol.couleurA).multiplyScalar(0.55 * cur.lumiere * fade * (0.85 + 0.15 * b));
+
+  rings.forEach((m, i) => {
+    const d = m.userData;
+    m.scale.setScalar(Math.min(r * d.r, 0.55 + 0.35 * i) * (1 + 0.04 * Math.sin(breath + i)));
+    m.rotation.set(Math.PI / 2 + d.tilt + 0.2 * Math.sin(t * 0.1 + i), spin * d.speed * 2, t * d.speed * 0.3);
+    m.material.color.copy(curCol.couleurB).multiplyScalar(cur.anneaux * 0.8 * fade);
+    m.visible = cur.anneaux > 0.01;
+  });
+
+  pGeo.setDrawRange(0, Math.floor(PMAX * cur.particules));
+  pMat.uniforms.uRise.value = rise; pMat.uniforms.uSpin.value = spin;
+  pMat.uniforms.uChaosT.value = chaosT; pMat.uniforms.uChaos.value = cur.chaos;
+  pMat.uniforms.uPt.value = cur.taillePart;
+
+  audio.update(cur, b, renderer.xr.isPresenting ? renderer.xr.getCamera() : camera);
+  if (!renderer.xr.isPresenting) applyLook();
+  renderer.render(scene, camera);
+}
+renderer.setAnimationLoop(frame);
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// Regard à la souris ou au doigt hors casque
+let yaw = 0, pitch = 0, drag = null;
+function applyLook() { camera.position.set(0, EYE, 0); camera.rotation.set(pitch, yaw, 0, 'YXZ'); }
+renderer.domElement.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; });
+addEventListener('pointerup', () => { drag = null; });
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  yaw += (e.clientX - drag[0]) * 0.004; pitch += (e.clientY - drag[1]) * 0.004;
+  pitch = Math.max(-1.3, Math.min(1.3, pitch)); drag = [e.clientX, e.clientY];
+});
+
+// ---------------------------------------------------------------------------
+// Interface
+// ---------------------------------------------------------------------------
+const ui = {
+  intro: document.getElementById('intro'), enter: document.getElementById('enter'),
+  screen: document.getElementById('screen'), status: document.getElementById('status'),
+  humeur: document.getElementById('humeur'), presets: document.getElementById('presets'),
+  hud: document.getElementById('hud'),
+};
+
+let xrOk = false;
+if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => {
+  xrOk = ok; if (!ok) ui.enter.textContent = 'Regarder sur cet écran';
+}).catch(() => {});
+else ui.enter.textContent = 'Regarder sur cet écran';
+
+ui.enter.addEventListener('click', async () => {
+  audio.start();
+  ui.intro.hidden = true; ui.hud.hidden = false;
+  if (!xrOk) return;
+  try {
+    const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
+    await renderer.xr.setSession(session);
+    session.addEventListener('end', () => { ui.hud.hidden = false; });
+  } catch (e) { ui.status.textContent = 'La VR a été refusée : ' + e.message; }
+});
+ui.screen?.addEventListener('click', () => { audio.start(); ui.intro.hidden = true; ui.hud.hidden = false; });
+
+// Aperçu local des humeurs (ne change que cet écran)
+ui.presets.innerHTML = Object.keys(PRESETS).map(n => `<button data-p="${n}">${n}</button>`).join('');
+ui.presets.addEventListener('click', e => {
+  const n = e.target.dataset?.p; if (n) { link.pause(); applyState({ humeur: n }); ui.status.textContent = 'Aperçu local. Recharge la page pour revenir au direct.'; }
+});
+
+const link = createLink({
+  onState: s => applyState(s),
+  onStatus: txt => { ui.status.textContent = txt; },
+});
+link.start();

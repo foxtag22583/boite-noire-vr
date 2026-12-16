@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La boîte noire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;400&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: #e9e9ef; font: 16px/1.5 'Inter Tight', system-ui, sans-serif; overflow: hidden; }
+  #scene canvas { display: block; touch-action: none; }
+  #intro { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
+    background: radial-gradient(circle at 50% 55%, rgba(120,130,255,.10), transparent 55%), #000; }
+  #intro[hidden], #hud[hidden] { display: none; }
+  h1 { font-weight: 200; font-size: clamp(40px, 8vw, 84px); line-height: 1.05; margin: 0 0 12px; letter-spacing: -.02em; }
+  p { margin: 0 auto 32px; max-width: 34em; color: #a4a6b8; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  #enter { font-size: 20px; padding: 16px 40px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.06); transition: background .3s; min-height: 56px; }
+  #enter:hover, #enter:focus-visible { background: rgba(255,255,255,.16); outline: none; }
+  #screen { display: block; margin: 18px auto 0; background: none; border: 0; color: #7d7f93; text-decoration: underline; min-height: 44px; }
+  #hud { position: fixed; left: 16px; bottom: 16px; right: 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+    font-size: 13px; color: #8a8ca0; pointer-events: none; }
+  #hud b { color: #d8d9e6; font-weight: 400; }
+  #presets { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+  #presets button { font-size: 13px; padding: 6px 12px; min-height: 36px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(0,0,0,.4); color: #b9bbcc; }
+  #presets button:hover { border-color: rgba(255,255,255,.5); color: #fff; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="intro">
+  <div>
+    <h1>La boîte noire</h1>
+    <p>Installe-toi, mets le casque, et décris à Claude ce que tu ressens. La pièce autour de toi changera avec toi.</p>
+    <button id="enter">Entrer dans la boîte</button>
+    <button id="screen">ou regarder sur cet écran</button>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <span>Humeur : <b id="humeur">vide</b></span>
+  <span id="status">Connexion…</span>
+  <div id="presets" aria-label="Aperçu local des humeurs"></div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+} }
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

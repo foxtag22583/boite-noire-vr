@@ -1,0 +1,40 @@
+# La boîte noire
+
+Une pièce noire en réalité virtuelle, pour Meta Quest 3S, qui change avec tes émotions.
+Tu es immobile au centre. Tu décris à Claude ce que tu ressens, Claude choisit une ambiance,
+et la pièce se transforme en douceur autour de toi : lumière, orbe qui respire, particules, brume, son.
+
+## L'utiliser
+
+1. Dans le navigateur du Quest, ouvre **https://foxtag22583.github.io/boite-noire-vr/**
+2. Appuie sur **Entrer dans la boîte** (le son démarre à ce moment-là).
+3. Sur ton téléphone, parle à Claude dans le projet « VR » : « je me sens… ».
+4. La pièce change en 3 à 5 secondes.
+
+Sur un PC, la même page s'ouvre en mode écran : glisse pour regarder autour, et les boutons
+en bas permettent d'essayer chaque humeur en local (sans toucher au direct).
+
+## Comment Claude pilote la pièce
+
+Tout passe par `state.json` dans ce dépôt :
+
+```json
+{ "humeur": "tristesse", "reglages": { "lumiere": 0.8, "couleurA": "#4060ff", "transition": 15 } }
+```
+
+- `humeur` : une des ambiances de `js/presets.js` (vide, calme, joie, tristesse, colere, peur,
+  anxiete, emerveillement, amour, nostalgie).
+- `reglages` : n'importe quel paramètre à ajuster par-dessus (liste commentée dans `js/presets.js`).
+
+Pour l'écrire : `scripts/humeur.sh tristesse '{"lumiere":0.8}'` (nécessite `gh` connecté avec accès en écriture).
+
+La page relit l'état toutes les 3 secondes via l'API GitHub. Si GitHub limite les requêtes,
+elle bascule sur la copie servie par GitHub Pages (30 à 60 s de retard) puis réessaie.
+
+## Fichiers
+
+- `index.html` : la page et l'écran d'accueil
+- `js/main.js` : la scène 3D (Three.js + WebXR)
+- `js/presets.js` : les humeurs et la liste des réglages
+- `js/audio.js` : la nappe sonore spatialisée
+- `js/link.js` : le lien en direct avec `state.json`
