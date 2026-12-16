@@ -87,6 +87,14 @@ export const PRESETS = {
     note: 43.65, accord: 'tension', volume: 0.55, clarte: 0.8, souffle: 0.7, secousse: 0.85,
     transition: 3,
   },
+  jalousie: {
+    couleurA: '#2bff88', couleurB: '#b14dff', fond: '#020a04',
+    lumiere: 0.75, brume: 0.45, taille: 6, aretes: 0.5, grille: 0.15,
+    orbeTaille: 0.5, respiration: 18, amplitude: 0.12, distorsion: 0.7, agitation: 1.3, anneaux: 0.85,
+    particules: 0.75, vitesse: 1.2, taillePart: 0.8, monte: -0.2, tourbillon: 1, chaos: 0.35,
+    note: 51.91, accord: 'mineur7', volume: 0.4, clarte: 0.4, souffle: 0.45, secousse: 0.2, eau: 0, bulles: 0,
+    transition: 7,
+  },
   peur: {
     couleurA: '#7d1fff', couleurB: '#d0d6ff', fond: '#04000a',
     lumiere: 0.3, brume: 0.85, taille: 4.5, aretes: 0.25, grille: 0,
