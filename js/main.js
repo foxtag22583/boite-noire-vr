@@ -37,7 +37,23 @@ const cur = { ...target };
 const curCol = {}; const tgtCol = {};
 for (const k of COL_KEYS) { curCol[k] = new THREE.Color(target[k]); tgtCol[k] = new THREE.Color(target[k]); }
 
+// Mise à jour du code sans quitter la boîte : quand Claude publie une nouvelle version,
+// state.json porte un nouveau « code » et la page se recharge toute seule.
+let loadedCode = new URLSearchParams(location.search).get('v');
+function checkCode(state) {
+  const c = typeof state?.code === 'string' ? state.code : null;
+  if (!c) return;
+  if (!loadedCode) { loadedCode = c; return; }
+  if (c !== loadedCode) {
+    const u = new URL(location.href);
+    u.searchParams.set('v', c);
+    if (renderer.xr.isPresenting) u.searchParams.set('vr', '1'); else u.searchParams.delete('vr');
+    location.replace(u.href);
+  }
+}
+
 function applyState(state) {
+  checkCode(state);
   const p = sanitize(resolve(state));
   Object.assign(target, p);
   for (const k of COL_KEYS) tgtCol[k].set(p[k]);
@@ -496,16 +512,26 @@ if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => {
 }).catch(() => {});
 else ui.enter.textContent = 'Regarder sur cet écran';
 
-ui.enter.addEventListener('click', async () => {
-  audio.start();
-  ui.intro.hidden = true; ui.hud.hidden = false;
-  if (!xrOk) return;
+async function enterVR() {
   try {
     const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
     await renderer.xr.setSession(session);
+    // le son a besoin d'un geste : la gâchette ou un pincement le réveille
+    session.addEventListener('select', () => audio.start());
     session.addEventListener('end', () => { ui.hud.hidden = false; });
+    ui.intro.hidden = true; ui.hud.hidden = false;
   } catch (e) { ui.status.textContent = 'La VR a été refusée : ' + e.message; }
+}
+
+ui.enter.addEventListener('click', () => {
+  audio.start();
+  ui.intro.hidden = true; ui.hud.hidden = false;
+  if (xrOk) enterVR();
 });
+
+// Après un rechargement automatique en plein casque, le navigateur du Quest
+// rend la session VR à la page : on y retourne directement.
+if (navigator.xr) navigator.xr.addEventListener?.('sessiongranted', () => { audio.start(); enterVR(); });
 ui.screen?.addEventListener('click', () => { audio.start(); ui.intro.hidden = true; ui.hud.hidden = false; });
 
 // Aperçu local des humeurs (ne change que cet écran)

@@ -31,6 +31,12 @@ Pour l'écrire : `scripts/humeur.sh tristesse '{"lumiere":0.8}'` (nécessite `gh
 La page relit l'état toutes les 3 secondes via l'API GitHub. Si GitHub limite les requêtes,
 elle bascule sur la copie servie par GitHub Pages (30 à 60 s de retard) puis réessaie.
 
+## Mises à jour sans quitter la boîte
+
+Après avoir poussé du code, lancer `scripts/publier-code.sh` : il attend que GitHub Pages ait publié,
+puis écrit le nouveau `code` dans `state.json`. La page du casque le voit, se recharge seule,
+et le navigateur du Quest la remet directement en VR.
+
 ## Fichiers
 
 - `index.html` : la page et l'écran d'accueil

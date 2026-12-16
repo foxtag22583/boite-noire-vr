@@ -47,11 +47,20 @@
   <div id="presets" aria-label="Aperçu local des humeurs"></div>
 </div>
 
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-} }
+<script>
+// Chaque chargement prend les fichiers les plus récents (pas de cache périmé après une mise à jour).
+{
+  const v = new URLSearchParams(location.search).get('v') || String(Date.now());
+  const files = ['main', 'presets', 'audio', 'link'];
+  const imports = { three: 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js' };
+  for (const f of files) imports[new URL(`js/${f}.js`, location.href).href] = new URL(`js/${f}.js?v=${v}`, location.href).href;
+  const map = document.createElement('script'); map.type = 'importmap';
+  map.textContent = JSON.stringify({ imports });
+  document.currentScript.after(map);
+  const main = document.createElement('script'); main.type = 'module';
+  main.textContent = "import './js/main.js';";
+  map.after(main);
+}
 </script>
-<script type="module" src="js/main.js"></script>
 </body>
 </html>

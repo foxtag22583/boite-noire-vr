@@ -4,12 +4,15 @@
 # Usage :
 #   scripts/humeur.sh calme
 #   scripts/humeur.sh tristesse '{"lumiere":0.8,"couleurA":"#4060ff","transition":15}'
-# Le casque voit le changement en 3 à 5 secondes.
+# Le casque voit le changement en quelques secondes.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+git pull -q --ff-only || true
 HUMEUR="${1:?humeur manquante (vide, calme, sousleau, joie, jalousie, tristesse, colere, peur, anxiete, emerveillement, amour, nostalgie)}"
 REGLAGES="${2:-{\}}"
-jq -n --arg h "$HUMEUR" --argjson r "$REGLAGES" '{humeur:$h, reglages:$r}' > state.json
+CODE=$(jq -r '.code // ""' state.json 2>/dev/null || echo "")
+jq -n --arg h "$HUMEUR" --argjson r "$REGLAGES" --arg c "$CODE" \
+  '{humeur:$h, reglages:$r} + (if $c != "" then {code:$c} else {} end)' > state.json
 git add state.json
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -qm "mise à jour"
 git -c push.negotiate=true push -q 2>&1 | grep -v negotiation || true
