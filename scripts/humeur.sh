@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 git pull -q --ff-only || true
-HUMEUR="${1:?humeur manquante (vide, calme, calmeProfond, sousleau, joie, tristesse, colere, jalousie, jalousieAbstraite, peur, peurPerte, solitude, curiosite, anxiete, emerveillement, amour, nostalgie)}"
+HUMEUR="${1:?humeur manquante (vide, calme, calmeProfond, sousleau, joie, tristesse, colere, jalousie, jalousieAbstraite, peur, peurPerte, solitude, curiosite, claude, anxiete, emerveillement, amour, nostalgie)}"
 REGLAGES="${2:-{\}}"
 CODE=$(jq -r '.code // ""' state.json 2>/dev/null || echo "")
 jq -n --arg h "$HUMEUR" --argjson r "$REGLAGES" --arg c "$CODE" \

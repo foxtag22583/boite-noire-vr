@@ -51,7 +51,7 @@
 // Chaque chargement prend les fichiers les plus récents (pas de cache périmé après une mise à jour).
 {
   const v = new URLSearchParams(location.search).get('v') || String(Date.now());
-  const files = ['main', 'presets', 'audio', 'link', 'foule', 'colline', 'neige', 'foret'];
+  const files = ['main', 'presets', 'audio', 'link', 'foule', 'colline', 'neige', 'foret', 'fils'];
   const imports = { three: 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js' };
   for (const f of files) imports[new URL(`js/${f}.js`, location.href).href] = new URL(`js/${f}.js?v=${v}`, location.href).href;
   const map = document.createElement('script'); map.type = 'importmap';

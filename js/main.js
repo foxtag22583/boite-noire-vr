@@ -6,13 +6,14 @@ import { createCrowd } from './foule.js';
 import { createHill } from './colline.js';
 import { createSnow } from './neige.js';
 import { createForest } from './foret.js';
+import { createThreads } from './fils.js';
 
 // ---------------------------------------------------------------------------
 // Réglages courants (interpolés) et cibles
 // ---------------------------------------------------------------------------
 const NUM_KEYS = ['lumiere', 'brume', 'taille', 'aretes', 'grille', 'orbeTaille', 'respiration',
   'amplitude', 'distorsion', 'agitation', 'anneaux', 'particules', 'vitesse', 'taillePart',
-  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse', 'eau', 'bulles', 'vitre', 'foule', 'colline', 'presence', 'perte', 'neige', 'pluie', 'foret'];
+  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse', 'eau', 'bulles', 'vitre', 'foule', 'colline', 'presence', 'perte', 'neige', 'pluie', 'foret', 'fils'];
 const COL_KEYS = ['couleurA', 'couleurB', 'fond'];
 
 const clampMap = {
@@ -20,7 +21,7 @@ const clampMap = {
   orbeTaille: [0.2, 2], respiration: [2, 40], amplitude: [0, 0.4], distorsion: [0, 1],
   agitation: [0, 3], anneaux: [0, 1], particules: [0, 1], vitesse: [0, 3], taillePart: [0.3, 3],
   monte: [-1, 1], tourbillon: [0, 1], chaos: [0, 1], note: [30, 220], volume: [0, 1],
-  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1], eau: [0, 1], bulles: [0, 1], vitre: [0, 1], foule: [0, 1], colline: [0, 1], presence: [0, 1], perte: [0, 1], neige: [0, 1], pluie: [0, 1], foret: [0, 1],
+  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1], eau: [0, 1], bulles: [0, 1], vitre: [0, 1], foule: [0, 1], colline: [0, 1], presence: [0, 1], perte: [0, 1], neige: [0, 1], pluie: [0, 1], foret: [0, 1], fils: [0, 1],
 };
 
 function sanitize(p) {
@@ -331,6 +332,7 @@ const crowd = createCrowd(scene, U, NOISE);
 const hill = createHill(scene, U, NOISE);
 const snow = createSnow(scene, U, NOISE);
 const forest = createForest(scene, U, NOISE);
+const threads = createThreads(scene, U, NOISE);
 
 // Peur : une lueur froide au loin, qui s'éteint dès qu'on la regarde
 const fear = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -523,7 +525,7 @@ function frame() {
   const flick = 1 + sx * (0.35 * Math.sin(t * 23.0) * Math.sin(t * 7.3) + flash);
   orb.position.set(ORB_POS.x + sx * 0.06 * Math.sin(t * 41), ORB_POS.y + sx * 0.05 * Math.sin(t * 37 + 1), ORB_POS.z);
   orb.rotation.set(t * 0.3 * sx, t * 0.7 * sx, 0);
-  const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b) * (1 - 0.97 * Math.max(cur.foule, cur.colline, cur.presence, cur.neige, cur.foret));
+  const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b) * (1 - 0.97 * Math.max(cur.foule, cur.colline, cur.presence, cur.neige, cur.foret, cur.fils));
   U.uTime.value = t; U.uLum.value = cur.lumiere * flick * (1 - cur.perte * (1 - Math.exp(-perteDist * 0.05))); U.uFog.value = cur.brume; U.uFade.value = fade; U.uEau.value = cur.eau; U.uVitre.value = cur.vitre; U.uPluie.value = cur.pluie;
   U.uOrbR.value = r;
   orbMat.uniforms.uNoiseT.value = noiseT; orbMat.uniforms.uDist.value = cur.distorsion;
@@ -544,6 +546,7 @@ function frame() {
   ocean.visible = cur.eau > 0.01;
   hill.update(cur.colline);
   snow.update(dt, t, cur.neige);
+  threads.update(dt, t, cur.fils, renderer.xr.isPresenting ? renderer.xr.getCamera() : camera);
   forest.update(dt, t, cur.foret, renderer.xr.isPresenting ? renderer.xr.getCamera() : camera, bw);
   fearGlow(dt, cur.presence);
   crowd.update(dt, t, cur.foule, renderer.xr.isPresenting ? renderer.xr.getCamera() : camera);

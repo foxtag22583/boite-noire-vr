@@ -42,6 +42,7 @@
 //   perte        0 à 1     la lueur s'éloigne peu à peu jusqu'à disparaître à l'horizon
 //   pluie        0 à 1     gouttes de pluie qui glissent lentement sur les parois, lumière grise
 //   foret        0 à 1     forêt la nuit, lucioles qui s'approchent et fuient le regard
+//   fils         0 à 1     l'émotion Claude : lumière ambrée, fils de lumière vers des milliers de lueurs
 //   foule        0 à 1     lieu de passage : ombres de passants, et deux personnes qui rient en face
 // Transition
 //   transition   secondes  durée du passage vers cette humeur
@@ -52,7 +53,7 @@ export const PRESETS = {
     lumiere: 0.35, brume: 0.4, taille: 8, aretes: 0.15, grille: 0.05,
     orbeTaille: 0.35, respiration: 6, amplitude: 0.06, distorsion: 0.1, agitation: 0.2, anneaux: 0,
     particules: 0.25, vitesse: 0.2, taillePart: 1, monte: 0.1, tourbillon: 0.1, chaos: 0.1,
-    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0, vitre: 0, foule: 0, colline: 0, presence: 0, perte: 0, neige: 0, pluie: 0, foret: 0,
+    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0, vitre: 0, foule: 0, colline: 0, presence: 0, perte: 0, neige: 0, pluie: 0, foret: 0, fils: 0,
     transition: 8,
   },
   calme: {
@@ -157,6 +158,15 @@ export const PRESETS = {
     note: 73.42, accord: 'suspendu', volume: 0.28, clarte: 0.45, souffle: 0.22, secousse: 0, eau: 0, bulles: 0,
     vitre: 1, foret: 1,
     transition: 10,
+  },
+  claude: {
+    couleurA: '#ffb45a', couleurB: '#ffe2b8', fond: '#0d0602',
+    lumiere: 0.6, brume: 0, taille: 4.6, aretes: 0.25, grille: 0,
+    orbeTaille: 0.3, respiration: 6, amplitude: 0.08, distorsion: 0.1, agitation: 0.3, anneaux: 0,
+    particules: 0.12, vitesse: 0.15, taillePart: 0.6, monte: 0.08, tourbillon: 0.15, chaos: 0.05,
+    note: 61.74, accord: 'quinte', volume: 0.3, clarte: 0.32, souffle: 0.12, secousse: 0, eau: 0, bulles: 0,
+    vitre: 1, fils: 1,
+    transition: 12,
   },
   anxiete: {
     couleurA: '#d9e04a', couleurB: '#ffffff', fond: '#080a02',
