@@ -36,6 +36,7 @@
 //   eau          0 à 1     la boîte flotte sous l'eau : murs transparents, surface lumineuse, rayons, profondeur
 //   bulles       0 à 1     grappes de bulles qui remontent de temps en temps (avec eau)
 //   vitre        0 à 1     murs en verre : on voit dehors sans pouvoir sortir
+//   colline      0 à 1     sommet d'une colline : herbe dans le vent, ciel bleu, soleil, dunes vertes
 //   foule        0 à 1     lieu de passage : ombres de passants, et deux personnes qui rient en face
 // Transition
 //   transition   secondes  durée du passage vers cette humeur
@@ -46,7 +47,7 @@ export const PRESETS = {
     lumiere: 0.35, brume: 0.4, taille: 8, aretes: 0.15, grille: 0.05,
     orbeTaille: 0.35, respiration: 6, amplitude: 0.06, distorsion: 0.1, agitation: 0.2, anneaux: 0,
     particules: 0.25, vitesse: 0.2, taillePart: 1, monte: 0.1, tourbillon: 0.1, chaos: 0.1,
-    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0, vitre: 0, foule: 0,
+    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0, vitre: 0, foule: 0, colline: 0,
     transition: 8,
   },
   calme: {
@@ -56,6 +57,15 @@ export const PRESETS = {
     particules: 0.55, vitesse: 0.25, taillePart: 1.2, monte: 0.2, tourbillon: 0.35, chaos: 0.05,
     note: 65.41, accord: 'majeur7', volume: 0.35, clarte: 0.3, souffle: 0.25, secousse: 0,
     transition: 10,
+  },
+  calmeProfond: {
+    couleurA: '#ffe9b0', couleurB: '#ffffff', fond: '#0a1a10',
+    lumiere: 0.7, brume: 0, taille: 4.2, aretes: 0.4, grille: 0,
+    orbeTaille: 0.3, respiration: 5, amplitude: 0.1, distorsion: 0.1, agitation: 0.2, anneaux: 0,
+    particules: 0.07, vitesse: 0.2, taillePart: 0.5, monte: 0.15, tourbillon: 0.2, chaos: 0.1,
+    note: 58.27, accord: 'majeur7', volume: 0.3, clarte: 0.28, souffle: 0.5, secousse: 0, eau: 0, bulles: 0,
+    vitre: 1, foule: 0, colline: 1,
+    transition: 12,
   },
   sousleau: {
     couleurA: '#4fd6ff', couleurB: '#e0fbff', fond: '#01161f',
