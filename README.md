@@ -22,8 +22,7 @@ Tout passe par `state.json` dans ce dépôt :
 { "humeur": "tristesse", "reglages": { "lumiere": 0.8, "couleurA": "#4060ff", "transition": 15 } }
 ```
 
-- `humeur` : une des ambiances de `js/presets.js` (vide, calme, sousleau, joie, jalousie, tristesse, colere, peur,
-  anxiete, emerveillement, amour, nostalgie).
+- `humeur` : une des ambiances de `js/presets.js` (vide, calme, calmeProfond, sousleau, joie, tristesse, colere, jalousie, jalousieAbstraite, peur, peurPerte, solitude, curiosite, anxiete, emerveillement, amour, nostalgie).
 - `reglages` : n'importe quel paramètre à ajuster par-dessus (liste commentée dans `js/presets.js`).
 
 Pour l'écrire : `scripts/humeur.sh tristesse '{"lumiere":0.8}'` (nécessite `gh` connecté avec accès en écriture).

@@ -5,7 +5,7 @@ import { Vector3, Quaternion } from 'three';
 // et une réverbération longue pour donner la taille de la pièce.
 
 export function createAudio(orbPos) {
-  let ctx = null, shaperDry, shaperWet, master, filter, trem, voices = [], noiseGain, panner, wet, dry;
+  let ctx = null, bGain, bPan, shaperDry, shaperWet, master, filter, trem, voices = [], noiseGain, panner, wet, dry;
   let chord = { note: 55, intervals: [0, 7, 12, 19], transition: 8 };
 
   function impulse(seconds) {
@@ -65,6 +65,13 @@ export function createAudio(orbPos) {
     noiseGain = ctx.createGain(); noiseGain.gain.value = 0;
     ns.connect(bp); bp.connect(noiseGain); noiseGain.connect(verb); noiseGain.connect(dry); ns.start();
 
+    // peur : une respiration grave, toujours derrière toi
+    const bs = ctx.createBufferSource(); bs.buffer = nb; bs.loop = true;
+    const blp = ctx.createBiquadFilter(); blp.type = 'lowpass'; blp.frequency.value = 420; blp.Q.value = 1.2;
+    bGain = ctx.createGain(); bGain.gain.value = 0;
+    bPan = new PannerNode(ctx, { panningModel: 'HRTF', distanceModel: 'inverse', refDistance: 0.6 });
+    bs.connect(blp); blp.connect(bGain); bGain.connect(bPan); bPan.connect(dry); bPan.connect(verb); bs.start();
+
     setChord(chord.note, chord.intervals, 2);
   }
 
@@ -90,6 +97,15 @@ export function createAudio(orbPos) {
     const sx = p.secousse || 0;
     shaperWet.gain.setTargetAtTime(sx * 0.9, now, 0.3);
     shaperDry.gain.setTargetAtTime(1 - sx * 0.5, now, 0.3);
+    // respiration derrière toi : inspiration lente, expiration plus longue
+    const pr = p.presence || 0;
+    const cyc = (now % 6.2) / 6.2;
+    const env = cyc < 0.38 ? Math.sin(cyc / 0.38 * Math.PI) * 0.7 : cyc < 0.45 ? 0 : Math.sin((cyc - 0.45) / 0.55 * Math.PI);
+    bGain.gain.setTargetAtTime(pr * 0.55 * env, now, 0.15);
+    if (pr > 0.01) {
+      cam.getWorldPosition(_v); _f.set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(_q));
+      bPan.positionX.value = _v.x - _f.x * 0.7; bPan.positionY.value = _v.y + 0.05; bPan.positionZ.value = _v.z - _f.z * 0.7;
+    }
     if (sx > 0.05) voices.forEach(oscs => oscs.forEach((o, j) =>
       o.detune.setTargetAtTime((j ? 5 : -5) + (Math.random() - 0.5) * 60 * sx, now, 0.05)));
 

@@ -4,13 +4,15 @@ import { createAudio } from './audio.js';
 import { createLink } from './link.js';
 import { createCrowd } from './foule.js';
 import { createHill } from './colline.js';
+import { createSnow } from './neige.js';
+import { createForest } from './foret.js';
 
 // ---------------------------------------------------------------------------
 // Réglages courants (interpolés) et cibles
 // ---------------------------------------------------------------------------
 const NUM_KEYS = ['lumiere', 'brume', 'taille', 'aretes', 'grille', 'orbeTaille', 'respiration',
   'amplitude', 'distorsion', 'agitation', 'anneaux', 'particules', 'vitesse', 'taillePart',
-  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse', 'eau', 'bulles', 'vitre', 'foule', 'colline'];
+  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse', 'eau', 'bulles', 'vitre', 'foule', 'colline', 'presence', 'perte', 'neige', 'pluie', 'foret'];
 const COL_KEYS = ['couleurA', 'couleurB', 'fond'];
 
 const clampMap = {
@@ -18,7 +20,7 @@ const clampMap = {
   orbeTaille: [0.2, 2], respiration: [2, 40], amplitude: [0, 0.4], distorsion: [0, 1],
   agitation: [0, 3], anneaux: [0, 1], particules: [0, 1], vitesse: [0, 3], taillePart: [0.3, 3],
   monte: [-1, 1], tourbillon: [0, 1], chaos: [0, 1], note: [30, 220], volume: [0, 1],
-  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1], eau: [0, 1], bulles: [0, 1], vitre: [0, 1], foule: [0, 1], colline: [0, 1],
+  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1], eau: [0, 1], bulles: [0, 1], vitre: [0, 1], foule: [0, 1], colline: [0, 1], presence: [0, 1], perte: [0, 1], neige: [0, 1], pluie: [0, 1], foret: [0, 1],
 };
 
 function sanitize(p) {
@@ -117,7 +119,7 @@ const U = {
   uTime: { value: 0 },
   uA: { value: curCol.couleurA }, uB: { value: curCol.couleurB }, uFond: { value: curCol.fond },
   uLum: { value: 1 }, uFog: { value: 0.3 }, uFade: { value: 0 },
-  uOrb: { value: ORB_POS }, uOrbR: { value: 0.5 }, uEau: { value: 0 }, uVitre: { value: 0 },
+  uOrb: { value: ORB_POS }, uOrbR: { value: 0.5 }, uEau: { value: 0 }, uVitre: { value: 0 }, uPluie: { value: 0 },
 };
 
 // --- La boîte : un seul shader pour murs, sol, plafond, arêtes et grille ----
@@ -129,7 +131,7 @@ const boxMat = new THREE.ShaderMaterial({
     void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
   transparent: true, depthWrite: false,
   fragmentShader: NOISE + /* glsl */`
-    uniform vec3 uA,uB,uFond,uOrb,uHalf; uniform float uLum,uFog,uFade,uEdge,uGrid,uOrbR,uTime,uEau,uVitre;
+    uniform vec3 uA,uB,uFond,uOrb,uHalf; uniform float uLum,uFog,uFade,uEdge,uGrid,uOrbR,uTime,uEau,uVitre,uPluie;
     varying vec3 vW;
     void main(){
       vec3 c=uFond*0.55;
@@ -149,6 +151,26 @@ const boxMat = new THREE.ShaderMaterial({
       // sous l'eau : murs presque transparents, caustiques sur le sol
       float floorM=1.0-smoothstep(0.0,0.05,vW.y);
       float a=mix(1.0,mix(0.05,0.16,floorM),uEau);
+      // pluie : gouttes qui glissent lentement sur les parois, lumière grise
+      if(uPluie>0.01){
+        float wallM=(1.0-floorM)*(1.0-smoothstep(-0.05,0.0,vW.y-2.0*uHalf.y+0.05));
+        float u=abs(abs(vW.x)-uHalf.x)<abs(abs(vW.z)-uHalf.z)?vW.z:vW.x;
+        float v=vW.y;
+        float cw=0.16, col=floor(u/cw);
+        float h=fract(sin(col*91.7+3.1)*437.58);
+        float lx=(fract(u/cw)-0.5)*cw+0.025*sin(v*3.0+h*20.0);
+        float P=1.6+h*2.4, sp=0.04+0.1*h;
+        float ph=fract((v+uTime*sp)/P+h)*P;
+        float head=smoothstep(0.016,0.006,length(vec2(lx,(ph-0.02)*0.8)));
+        float trail=smoothstep(0.005,0.0,abs(lx))*smoothstep(0.45,0.03,ph)*0.4;
+        vec2 gc=floor(vec2(u,v)*14.0); vec2 gl=fract(vec2(u,v)*14.0)-0.5;
+        float hh=fract(sin(dot(gc,vec2(12.9898,78.233)))*43758.5453);
+        float dots=step(0.86,hh)*smoothstep(0.16,0.06,length(gl+vec2(hh-0.9,0.0)*2.0));
+        float drops=(head+trail+dots*0.6)*wallM;
+        vec3 grey=vec3(0.32,0.35,0.4);
+        c=mix(c,c+grey*0.18*(0.6+0.4*smoothstep(0.0,2.5,v)),uPluie);
+        c+=mix(uB,vec3(0.85,0.9,1.0),0.5)*drops*uPluie*(0.35+0.4*uLum);
+      }
       // vitre : on voit dehors, mais la paroi est bien là (reflets, voile)
       if(uVitre>0.01){
         float sheen=smoothstep(0.97,1.0,sin((vW.x+vW.y*0.6+vW.z)*1.7))*0.25+0.03;
@@ -307,6 +329,42 @@ scene.add(bubbles);
 
 const crowd = createCrowd(scene, U, NOISE);
 const hill = createHill(scene, U, NOISE);
+const snow = createSnow(scene, U, NOISE);
+const forest = createForest(scene, U, NOISE);
+
+// Peur : une lueur froide au loin, qui s'éteint dès qu'on la regarde
+const fear = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: radialTexture(), color: 0x9fc4ff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0,
+}));
+fear.scale.setScalar(0.9);
+scene.add(fear);
+const fearS = { a: 0, unseen: 0, camP: new THREE.Vector3(), fwd: new THREE.Vector3(), dir: new THREE.Vector3() };
+function fearGlow(dt, k) {
+  fear.visible = k > 0.01;
+  if (!fear.visible) { fearS.a = 0; return; }
+  const cam = renderer.xr.isPresenting ? renderer.xr.getCamera() : camera;
+  cam.getWorldPosition(fearS.camP); cam.getWorldDirection(fearS.fwd);
+  fearS.dir.copy(fear.position).sub(fearS.camP).normalize();
+  const looked = fearS.fwd.dot(fearS.dir) > 0.93;
+  if (looked) { fearS.a = Math.max(0, fearS.a - dt * 2.2); fearS.unseen = 0; }
+  else {
+    fearS.unseen += dt;
+    if (fearS.a < 0.02 && fearS.unseen > 4) {
+      // elle réapparaît ailleurs, hors du regard
+      const half = box.scale.x / 2 * 0.97;
+      for (let i = 0; i < 12; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const x = Math.cos(ang), z = Math.sin(ang), m = Math.max(Math.abs(x), Math.abs(z));
+        fear.position.set(x / m * half, 0.25 + Math.random() * 1.6, z / m * half);
+        fearS.dir.copy(fear.position).sub(fearS.camP).normalize();
+        if (fearS.fwd.dot(fearS.dir) < 0.2) break;
+      }
+      fearS.unseen = 0.5;
+    }
+    if (fearS.unseen > 1.5) fearS.a = Math.min(0.75, fearS.a + dt * 0.12);
+  }
+  fear.material.opacity = fearS.a * k * (0.85 + 0.15 * Math.sin(performance.now() / 700));
+}
 
 // --- L'orbe ---------------------------------------------------------------
 const orbMat = new THREE.ShaderMaterial({
@@ -423,7 +481,7 @@ scene.add(particles);
 // ---------------------------------------------------------------------------
 const audio = createAudio(ORB_POS);
 const clock = new THREE.Clock();
-let flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
+let shrink = 0, perteDist = 0, flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
 const tmp = new THREE.Color();
 
 function frame() {
@@ -442,9 +500,14 @@ function frame() {
   spin += dt * cur.tourbillon * cur.vitesse * 0.6;
   chaosT += dt * (0.3 + cur.vitesse);
 
-  const bw = cur.taille / 2, bh = Math.max(1.6, cur.taille * 0.28 + 1.1);
-  box.scale.set(cur.taille, bh * 2, cur.taille); box.position.y = bh;
-  ORB_POS.z = -Math.min(2.4, bw * 0.62);
+  // peur : les murs se rapprochent, très lentement
+  shrink = cur.presence > 0.05 ? Math.min(0.42, shrink + dt * cur.presence / 220) : Math.max(0, shrink - dt * 0.05);
+  // peur de perdre : la lueur s'éloigne de plus en plus vite, jusqu'à l'horizon
+  perteDist = cur.perte > 0.5 ? Math.min(140, perteDist + dt * (0.12 + perteDist * 0.035)) : Math.max(0, perteDist - dt * 6);
+  const size = Math.max(2.1, cur.taille * (1 - shrink));
+  const bw = size / 2, bh = Math.max(1.6, size * 0.28 + 1.1 - shrink * 0.6);
+  box.scale.set(size, bh * 2, size); box.position.y = bh;
+  ORB_POS.z = -Math.min(2.4, bw * 0.62) - perteDist;
   orb.position.z = halo.position.z = ORB_POS.z; rings.forEach(m => { m.position.z = ORB_POS.z; });
   audio.setOrb(ORB_POS);
   boxMat.uniforms.uHalf.value.set(bw, bh, bw);
@@ -460,8 +523,8 @@ function frame() {
   const flick = 1 + sx * (0.35 * Math.sin(t * 23.0) * Math.sin(t * 7.3) + flash);
   orb.position.set(ORB_POS.x + sx * 0.06 * Math.sin(t * 41), ORB_POS.y + sx * 0.05 * Math.sin(t * 37 + 1), ORB_POS.z);
   orb.rotation.set(t * 0.3 * sx, t * 0.7 * sx, 0);
-  const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b) * (1 - 0.97 * Math.max(cur.foule, cur.colline));
-  U.uTime.value = t; U.uLum.value = cur.lumiere * flick; U.uFog.value = cur.brume; U.uFade.value = fade; U.uEau.value = cur.eau; U.uVitre.value = cur.vitre;
+  const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b) * (1 - 0.97 * Math.max(cur.foule, cur.colline, cur.presence, cur.neige, cur.foret));
+  U.uTime.value = t; U.uLum.value = cur.lumiere * flick * (1 - cur.perte * (1 - Math.exp(-perteDist * 0.05))); U.uFog.value = cur.brume; U.uFade.value = fade; U.uEau.value = cur.eau; U.uVitre.value = cur.vitre; U.uPluie.value = cur.pluie;
   U.uOrbR.value = r;
   orbMat.uniforms.uNoiseT.value = noiseT; orbMat.uniforms.uDist.value = cur.distorsion;
   orbMat.uniforms.uScale.value = r;
@@ -480,6 +543,9 @@ function frame() {
   pGeo.setDrawRange(0, Math.floor(PMAX * cur.particules));
   ocean.visible = cur.eau > 0.01;
   hill.update(cur.colline);
+  snow.update(dt, t, cur.neige);
+  forest.update(dt, t, cur.foret, renderer.xr.isPresenting ? renderer.xr.getCamera() : camera, bw);
+  fearGlow(dt, cur.presence);
   crowd.update(dt, t, cur.foule, renderer.xr.isPresenting ? renderer.xr.getCamera() : camera);
   orb.visible = halo.visible = r > 0.02;
   bMat.uniforms.uBul.value = cur.bulles * cur.eau; bubbles.visible = cur.bulles * cur.eau > 0.01;

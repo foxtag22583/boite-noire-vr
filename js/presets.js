@@ -37,6 +37,11 @@
 //   bulles       0 à 1     grappes de bulles qui remontent de temps en temps (avec eau)
 //   vitre        0 à 1     murs en verre : on voit dehors sans pouvoir sortir
 //   colline      0 à 1     sommet d'une colline : herbe dans le vent, ciel bleu, soleil, dunes vertes
+//   neige        0 à 1     plaine enneigée immense, ciel blanc, flocons
+//   presence     0 à 1     peur : murs qui se rapprochent, souffle derrière toi, lueur qui fuit le regard
+//   perte        0 à 1     la lueur s'éloigne peu à peu jusqu'à disparaître à l'horizon
+//   pluie        0 à 1     gouttes de pluie qui glissent lentement sur les parois, lumière grise
+//   foret        0 à 1     forêt la nuit, lucioles qui s'approchent et fuient le regard
 //   foule        0 à 1     lieu de passage : ombres de passants, et deux personnes qui rient en face
 // Transition
 //   transition   secondes  durée du passage vers cette humeur
@@ -47,7 +52,7 @@ export const PRESETS = {
     lumiere: 0.35, brume: 0.4, taille: 8, aretes: 0.15, grille: 0.05,
     orbeTaille: 0.35, respiration: 6, amplitude: 0.06, distorsion: 0.1, agitation: 0.2, anneaux: 0,
     particules: 0.25, vitesse: 0.2, taillePart: 1, monte: 0.1, tourbillon: 0.1, chaos: 0.1,
-    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0, vitre: 0, foule: 0, colline: 0,
+    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0, vitre: 0, foule: 0, colline: 0, presence: 0, perte: 0, neige: 0, pluie: 0, foret: 0,
     transition: 8,
   },
   calme: {
@@ -84,11 +89,12 @@ export const PRESETS = {
     transition: 6,
   },
   tristesse: {
-    couleurA: '#3a5bd9', couleurB: '#9db4ff', fond: '#020412',
-    lumiere: 0.45, brume: 0.7, taille: 7, aretes: 0.05, grille: 0,
-    orbeTaille: 0.45, respiration: 4, amplitude: 0.08, distorsion: 0.1, agitation: 0.15, anneaux: 0,
-    particules: 0.7, vitesse: 0.35, taillePart: 0.9, monte: -0.8, tourbillon: 0, chaos: 0.05,
-    note: 55, accord: 'mineur', volume: 0.3, clarte: 0.15, souffle: 0.35, secousse: 0,
+    couleurA: '#5a7bd0', couleurB: '#c9d6e8', fond: '#1b2129',
+    lumiere: 0.45, brume: 0.55, taille: 6.5, aretes: 0.05, grille: 0,
+    orbeTaille: 0.42, respiration: 4, amplitude: 0.08, distorsion: 0.1, agitation: 0.15, anneaux: 0,
+    particules: 0.4, vitesse: 0.35, taillePart: 0.8, monte: -0.8, tourbillon: 0, chaos: 0.05,
+    note: 55, accord: 'mineur', volume: 0.3, clarte: 0.15, souffle: 0.4, secousse: 0, eau: 0, bulles: 0,
+    pluie: 1,
     transition: 12,
   },
   colere: {
@@ -117,12 +123,40 @@ export const PRESETS = {
     transition: 7,
   },
   peur: {
-    couleurA: '#7d1fff', couleurB: '#d0d6ff', fond: '#04000a',
-    lumiere: 0.3, brume: 0.85, taille: 4.5, aretes: 0.25, grille: 0,
-    orbeTaille: 0.3, respiration: 24, amplitude: 0.2, distorsion: 0.6, agitation: 1.5, anneaux: 0,
-    particules: 0.4, vitesse: 0.9, taillePart: 0.7, monte: 0, tourbillon: 0.2, chaos: 0.8,
-    note: 41.2, accord: 'tension', volume: 0.4, clarte: 0.25, souffle: 0.6, secousse: 0.3,
-    transition: 6,
+    couleurA: '#6d8cff', couleurB: '#9fb3d9', fond: '#000000',
+    lumiere: 0.12, brume: 0.6, taille: 6, aretes: 0.06, grille: 0,
+    orbeTaille: 0.3, respiration: 10, amplitude: 0.05, distorsion: 0.3, agitation: 0.4, anneaux: 0,
+    particules: 0.12, vitesse: 0.15, taillePart: 0.5, monte: -0.05, tourbillon: 0.05, chaos: 0.3,
+    note: 36.71, accord: 'tension', volume: 0.32, clarte: 0.1, souffle: 0.35, secousse: 0, eau: 0, bulles: 0,
+    presence: 1,
+    transition: 10,
+  },
+  peurPerte: {
+    couleurA: '#ffc27a', couleurB: '#fff0d8', fond: '#000000',
+    lumiere: 0.9, brume: 0.12, taille: 6, aretes: 0.12, grille: 0,
+    orbeTaille: 0.35, respiration: 7, amplitude: 0.1, distorsion: 0.1, agitation: 0.25, anneaux: 0.2,
+    particules: 0.1, vitesse: 0.15, taillePart: 0.6, monte: 0.05, tourbillon: 0.1, chaos: 0.05,
+    note: 49, accord: 'mineur', volume: 0.38, clarte: 0.3, souffle: 0.3, secousse: 0, eau: 0, bulles: 0,
+    vitre: 1, perte: 1,
+    transition: 10,
+  },
+  solitude: {
+    couleurA: '#d8e4f0', couleurB: '#ffffff', fond: '#9aa3ad',
+    lumiere: 0.5, brume: 0, taille: 4.4, aretes: 0.3, grille: 0,
+    orbeTaille: 0.3, respiration: 5, amplitude: 0.06, distorsion: 0.05, agitation: 0.1, anneaux: 0,
+    particules: 0.12, vitesse: 0.12, taillePart: 0.6, monte: -0.3, tourbillon: 0, chaos: 0.15,
+    note: 55, accord: 'quinte', volume: 0.16, clarte: 0.12, souffle: 0.28, secousse: 0, eau: 0, bulles: 0,
+    vitre: 1, neige: 1,
+    transition: 14,
+  },
+  curiosite: {
+    couleurA: '#b8ff6a', couleurB: '#cfe6ff', fond: '#020806',
+    lumiere: 0.5, brume: 0.1, taille: 4.2, aretes: 0.22, grille: 0,
+    orbeTaille: 0.3, respiration: 8, amplitude: 0.08, distorsion: 0.15, agitation: 0.4, anneaux: 0,
+    particules: 0.06, vitesse: 0.3, taillePart: 0.5, monte: 0.1, tourbillon: 0.1, chaos: 0.2,
+    note: 73.42, accord: 'suspendu', volume: 0.28, clarte: 0.45, souffle: 0.22, secousse: 0, eau: 0, bulles: 0,
+    vitre: 1, foret: 1,
+    transition: 10,
   },
   anxiete: {
     couleurA: '#d9e04a', couleurB: '#ffffff', fond: '#080a02',
