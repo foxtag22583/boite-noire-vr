@@ -35,6 +35,8 @@
 // Monde autour
 //   eau          0 à 1     la boîte flotte sous l'eau : murs transparents, surface lumineuse, rayons, profondeur
 //   bulles       0 à 1     grappes de bulles qui remontent de temps en temps (avec eau)
+//   vitre        0 à 1     murs en verre : on voit dehors sans pouvoir sortir
+//   foule        0 à 1     lieu de passage : ombres de passants, et deux personnes qui rient en face
 // Transition
 //   transition   secondes  durée du passage vers cette humeur
 
@@ -44,7 +46,7 @@ export const PRESETS = {
     lumiere: 0.35, brume: 0.4, taille: 8, aretes: 0.15, grille: 0.05,
     orbeTaille: 0.35, respiration: 6, amplitude: 0.06, distorsion: 0.1, agitation: 0.2, anneaux: 0,
     particules: 0.25, vitesse: 0.2, taillePart: 1, monte: 0.1, tourbillon: 0.1, chaos: 0.1,
-    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0,
+    note: 55, accord: 'quinte', volume: 0.25, clarte: 0.2, souffle: 0.2, secousse: 0, eau: 0, bulles: 0, vitre: 0, foule: 0,
     transition: 8,
   },
   calme: {
@@ -88,6 +90,15 @@ export const PRESETS = {
     transition: 3,
   },
   jalousie: {
+    couleurA: '#2bff88', couleurB: '#b14dff', fond: '#020a04',
+    lumiere: 0.6, brume: 0.1, taille: 3.4, aretes: 0.85, grille: 0.3,
+    orbeTaille: 0.3, respiration: 14, amplitude: 0.1, distorsion: 0.5, agitation: 1, anneaux: 0,
+    particules: 0.22, vitesse: 0.5, taillePart: 0.7, monte: -0.15, tourbillon: 0.6, chaos: 0.25,
+    note: 51.91, accord: 'mineur7', volume: 0.4, clarte: 0.35, souffle: 0.4, secousse: 0.08, eau: 0, bulles: 0,
+    vitre: 1, foule: 1,
+    transition: 8,
+  },
+  jalousieAbstraite: {
     couleurA: '#2bff88', couleurB: '#b14dff', fond: '#020a04',
     lumiere: 0.75, brume: 0.45, taille: 6, aretes: 0.5, grille: 0.15,
     orbeTaille: 0.5, respiration: 18, amplitude: 0.12, distorsion: 0.7, agitation: 1.3, anneaux: 0.85,

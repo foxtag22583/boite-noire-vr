@@ -2,13 +2,14 @@ import * as THREE from 'three';
 import { PRESETS, ACCORDS, resolve } from './presets.js';
 import { createAudio } from './audio.js';
 import { createLink } from './link.js';
+import { createCrowd } from './foule.js';
 
 // ---------------------------------------------------------------------------
 // Réglages courants (interpolés) et cibles
 // ---------------------------------------------------------------------------
 const NUM_KEYS = ['lumiere', 'brume', 'taille', 'aretes', 'grille', 'orbeTaille', 'respiration',
   'amplitude', 'distorsion', 'agitation', 'anneaux', 'particules', 'vitesse', 'taillePart',
-  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse', 'eau', 'bulles'];
+  'monte', 'tourbillon', 'chaos', 'note', 'volume', 'clarte', 'souffle', 'secousse', 'eau', 'bulles', 'vitre', 'foule'];
 const COL_KEYS = ['couleurA', 'couleurB', 'fond'];
 
 const clampMap = {
@@ -16,7 +17,7 @@ const clampMap = {
   orbeTaille: [0.2, 2], respiration: [2, 40], amplitude: [0, 0.4], distorsion: [0, 1],
   agitation: [0, 3], anneaux: [0, 1], particules: [0, 1], vitesse: [0, 3], taillePart: [0.3, 3],
   monte: [-1, 1], tourbillon: [0, 1], chaos: [0, 1], note: [30, 220], volume: [0, 1],
-  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1], eau: [0, 1], bulles: [0, 1],
+  clarte: [0, 1], souffle: [0, 1], secousse: [0, 1], eau: [0, 1], bulles: [0, 1], vitre: [0, 1], foule: [0, 1],
 };
 
 function sanitize(p) {
@@ -115,7 +116,7 @@ const U = {
   uTime: { value: 0 },
   uA: { value: curCol.couleurA }, uB: { value: curCol.couleurB }, uFond: { value: curCol.fond },
   uLum: { value: 1 }, uFog: { value: 0.3 }, uFade: { value: 0 },
-  uOrb: { value: ORB_POS }, uOrbR: { value: 0.5 }, uEau: { value: 0 },
+  uOrb: { value: ORB_POS }, uOrbR: { value: 0.5 }, uEau: { value: 0 }, uVitre: { value: 0 },
 };
 
 // --- La boîte : un seul shader pour murs, sol, plafond, arêtes et grille ----
@@ -127,7 +128,7 @@ const boxMat = new THREE.ShaderMaterial({
     void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
   transparent: true, depthWrite: false,
   fragmentShader: NOISE + /* glsl */`
-    uniform vec3 uA,uB,uFond,uOrb,uHalf; uniform float uLum,uFog,uFade,uEdge,uGrid,uOrbR,uTime,uEau;
+    uniform vec3 uA,uB,uFond,uOrb,uHalf; uniform float uLum,uFog,uFade,uEdge,uGrid,uOrbR,uTime,uEau,uVitre;
     varying vec3 vW;
     void main(){
       vec3 c=uFond*0.55;
@@ -147,6 +148,12 @@ const boxMat = new THREE.ShaderMaterial({
       // sous l'eau : murs presque transparents, caustiques sur le sol
       float floorM=1.0-smoothstep(0.0,0.05,vW.y);
       float a=mix(1.0,mix(0.05,0.16,floorM),uEau);
+      // vitre : on voit dehors, mais la paroi est bien là (reflets, voile)
+      if(uVitre>0.01){
+        float sheen=smoothstep(0.92,1.0,sin((vW.x+vW.y*0.6+vW.z)*1.7))*0.5+0.06;
+        c+=uB*0.05*sheen*uVitre;
+        a=min(a,mix(1.0,mix(0.16+sheen*0.25,0.7,floorM),uVitre));
+      }
       if(uEau>0.01){
         vec2 cp=vW.xz*1.3;
         float k1=1.0-abs(snoise(vec3(cp,uTime*0.35)));
@@ -295,6 +302,8 @@ function pMat_half() { return { value: new THREE.Vector3(4, 2, 4) }; }
 const bubbles = new THREE.Points(bGeo, bMat);
 bubbles.frustumCulled = false;
 scene.add(bubbles);
+
+const crowd = createCrowd(scene, U, NOISE);
 
 // --- L'orbe ---------------------------------------------------------------
 const orbMat = new THREE.ShaderMaterial({
@@ -448,8 +457,8 @@ function frame() {
   const flick = 1 + sx * (0.35 * Math.sin(t * 23.0) * Math.sin(t * 7.3) + flash);
   orb.position.set(ORB_POS.x + sx * 0.06 * Math.sin(t * 41), ORB_POS.y + sx * 0.05 * Math.sin(t * 37 + 1), ORB_POS.z);
   orb.rotation.set(t * 0.3 * sx, t * 0.7 * sx, 0);
-  const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b);
-  U.uTime.value = t; U.uLum.value = cur.lumiere * flick; U.uFog.value = cur.brume; U.uFade.value = fade; U.uEau.value = cur.eau;
+  const r = Math.min(cur.orbeTaille, -ORB_POS.z * 0.38) * (1 + cur.amplitude * b) * (1 - 0.97 * cur.foule);
+  U.uTime.value = t; U.uLum.value = cur.lumiere * flick; U.uFog.value = cur.brume; U.uFade.value = fade; U.uEau.value = cur.eau; U.uVitre.value = cur.vitre;
   U.uOrbR.value = r;
   orbMat.uniforms.uNoiseT.value = noiseT; orbMat.uniforms.uDist.value = cur.distorsion;
   orbMat.uniforms.uScale.value = r;
@@ -467,6 +476,8 @@ function frame() {
 
   pGeo.setDrawRange(0, Math.floor(PMAX * cur.particules));
   ocean.visible = cur.eau > 0.01;
+  crowd.update(dt, t, cur.foule, renderer.xr.isPresenting ? renderer.xr.getCamera() : camera);
+  orb.visible = halo.visible = r > 0.02;
   bMat.uniforms.uBul.value = cur.bulles * cur.eau; bubbles.visible = cur.bulles * cur.eau > 0.01;
   rayMat.uniforms.uI.value = cur.eau * 0.22 * (0.5 + 0.5 * cur.lumiere);
   rays.visible = cur.eau > 0.01;
