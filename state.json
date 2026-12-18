@@ -1,6 +1,8 @@
 {
   "humeur": "claude",
-  "reglages": {},
-  "t": 1797627409232,
+  "reglages": {
+    "transition": 8
+  },
+  "t": 1797627631192,
   "code": "a52325e"
 }
