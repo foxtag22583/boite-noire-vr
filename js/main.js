@@ -59,6 +59,8 @@ function checkCode(state) {
 
 function applyState(state) {
   checkCode(state);
+  // chaque envoi fait repartir du début les mondes qui évoluent avec le temps
+  restart = 4; perteDist = 0;
   const p = sanitize(resolve(state));
   Object.assign(target, p);
   for (const k of COL_KEYS) tgtCol[k].set(p[k]);
@@ -483,7 +485,7 @@ scene.add(particles);
 // ---------------------------------------------------------------------------
 const audio = createAudio(ORB_POS);
 const clock = new THREE.Clock();
-let shrink = 0, perteDist = 0, flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
+let restart = 0, shrink = 0, perteDist = 0, flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
 const tmp = new THREE.Color();
 
 function frame() {
@@ -503,7 +505,8 @@ function frame() {
   chaosT += dt * (0.3 + cur.vitesse);
 
   // peur : les murs se rapprochent, très lentement
-  shrink = cur.presence > 0.05 ? Math.min(0.42, shrink + dt * cur.presence / 220) : Math.max(0, shrink - dt * 0.05);
+  restart = Math.max(0, restart - dt);
+  shrink = restart > 0 ? Math.max(0, shrink - dt * 0.15) : cur.presence > 0.05 ? Math.min(0.42, shrink + dt * cur.presence / 220) : Math.max(0, shrink - dt * 0.05);
   // peur de perdre : la lueur s'éloigne de plus en plus vite, jusqu'à l'horizon
   perteDist = cur.perte > 0.5 ? Math.min(140, perteDist + dt * (0.12 + perteDist * 0.035)) : Math.max(0, perteDist - dt * 6);
   const size = Math.max(2.1, cur.taille * (1 - shrink));
