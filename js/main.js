@@ -81,6 +81,7 @@ function applyState(state) {
   for (const k of COL_KEYS) tgtCol[k].set(p[k]);
   audio.setChord(p.note, ACCORDS[p.accord], p.transition);
   ui.humeur.textContent = state?.humeur || 'personnalisée';
+  setMessage(state?.message, p.couleurA);
 }
 
 // ---------------------------------------------------------------------------
@@ -109,6 +110,40 @@ const toast = new THREE.Sprite(new THREE.SpriteMaterial({ map: toastTex, transpa
 toast.scale.set(0.5, 0.094, 1); toast.position.set(0, -0.32, -1.1); toast.renderOrder = 10;
 camera.add(toast);
 let toastT = 0;
+
+// Message affiché devant soi : champ facultatif « message » de state.json (texte seul, 80 caractères).
+// Il apparaît en douceur, flotte un peu au-dessus de l'orbe, et s'efface quand le champ disparaît.
+const msgCv = document.createElement('canvas'); msgCv.width = 2048; msgCv.height = 256;
+const msgTex = new THREE.CanvasTexture(msgCv); msgTex.colorSpace = THREE.SRGBColorSpace;
+const msgMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.275),
+  new THREE.MeshBasicMaterial({ map: msgTex, transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false, toneMapped: false }));
+msgMesh.renderOrder = 9; msgMesh.visible = false;
+scene.add(msgMesh);
+let msgText = '', msgAlpha = 0;
+function drawMessage(txt, glow) {
+  const g = msgCv.getContext('2d');
+  g.clearRect(0, 0, msgCv.width, msgCv.height);
+  let size = 170;
+  const font = s => `300 ${s}px 'Inter Tight', system-ui, sans-serif`;
+  g.font = font(size);
+  const w = g.measureText(txt).width;
+  if (w > msgCv.width - 160) { size = Math.floor(size * (msgCv.width - 160) / w); g.font = font(size); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff';
+  const x = msgCv.width / 2, y = msgCv.height / 2;
+  g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 28; g.fillText(txt, x, y); // ombre : lisible sur un fond clair
+  g.shadowColor = glow; g.shadowBlur = 44; g.fillText(txt, x, y);               // lueur de la couleur de l'humeur
+  g.shadowBlur = 10; g.fillText(txt, x, y);
+  msgTex.needsUpdate = true;
+}
+function setMessage(m, glow) {
+  const txt = typeof m === 'string' ? m.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+  if (txt === msgText) return;
+  msgText = txt;
+  if (!txt) return; // l'ancien texte reste dessiné le temps de s'effacer
+  msgAlpha = 0;
+  const go = () => { if (msgText === txt) drawMessage(txt, glow); };
+  if (document.fonts) document.fonts.load("300 170px 'Inter Tight'").then(go, go); else go();
+}
 
 const EYE = 1.6;
 const ORB_POS = new THREE.Vector3(0, 1.45, -2.4);
@@ -566,6 +601,16 @@ function frame() {
     m.material.color.copy(curCol.couleurB).multiplyScalar(cur.anneaux * 0.8 * fade);
     m.visible = cur.anneaux > 0.01;
   });
+
+  // message devant soi : même taille apparente quelle que soit la taille de la boîte
+  msgAlpha = msgText ? Math.min(1, msgAlpha + dt / 2) : Math.max(0, msgAlpha - dt / 2);
+  msgMesh.visible = msgAlpha > 0.001;
+  if (msgMesh.visible) {
+    const md = Math.min(2.0, bw * 0.85), ms = md / 2.0;
+    msgMesh.scale.setScalar(ms);
+    msgMesh.position.set(0, EYE + 0.75 * ms + 0.02 * Math.sin(t * 0.6), -md);
+    msgMesh.material.opacity = msgAlpha * fade;
+  }
 
   pGeo.setDrawRange(0, Math.floor(PMAX * cur.particules));
   ocean.visible = cur.eau > 0.01;
