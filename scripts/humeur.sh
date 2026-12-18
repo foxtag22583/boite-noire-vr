@@ -15,5 +15,5 @@ jq -n --arg h "$HUMEUR" --argjson r "$REGLAGES" --arg c "$CODE" \
   '{humeur:$h, reglages:$r} + (if $c != "" then {code:$c} else {} end)' > state.json
 git add state.json
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -qm "mise à jour"
-git -c push.negotiate=true push -q 2>&1 | grep -v negotiation || true
+for i in 1 2 3; do git -c push.negotiate=true push -q 2>/dev/null && break; sleep 2; done
 echo "Humeur envoyée : $(jq -c . state.json)"
