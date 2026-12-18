@@ -72,6 +72,9 @@ function applyState(state) {
   showToast(state?.humeur ? `Reçu : ${state.humeur}` : 'Reçu');
   // chaque envoi fait repartir du début les mondes qui évoluent avec le temps
   restart = 4; perteDist = 0;
+  // renvoyer la même humeur la fait renaître : retour au noir, puis elle réapparaît
+  if (state?.humeur && state.humeur === lastHumeur) fade = 0;
+  lastHumeur = state?.humeur;
   const p = sanitize(resolve(state));
   Object.assign(target, p);
   for (const k of COL_KEYS) tgtCol[k].set(p[k]);
@@ -502,7 +505,7 @@ scene.add(particles);
 // ---------------------------------------------------------------------------
 const audio = createAudio(ORB_POS);
 const clock = new THREE.Clock();
-let restart = 0, shrink = 0, perteDist = 0, flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
+let lastHumeur = null, restart = 0, shrink = 0, perteDist = 0, flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
 const tmp = new THREE.Color();
 
 function frame() {
