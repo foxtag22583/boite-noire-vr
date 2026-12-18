@@ -48,6 +48,9 @@ Le Pi sert la page en HTTPS, surveille GitHub chaque seconde et prévient le cas
 Dans le Quest, ouvrir l'adresse affichée à la fin (`https://IP-du-Pi:8443/`) et accepter le certificat.
 Le service redémarre tout seul avec le Pi (`sudo systemctl status boite-noire` pour vérifier).
 
+Attention : le Pi actuel tourne avec une version durcie du relais (veille quand aucun casque n'est connecté,
+clé rangée à part, accès limité), installée à la main. Ne pas relancer `installer.sh` dessus : il l'écraserait.
+
 ## Fichiers
 
 - `index.html` : la page et l'écran d'accueil

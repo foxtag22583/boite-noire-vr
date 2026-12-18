@@ -57,8 +57,19 @@ function checkCode(state) {
   }
 }
 
+// Petit message dans le casque à chaque humeur reçue, pour savoir que l'envoi est arrivé
+function showToast(txt) {
+  const g = toastCv.getContext('2d');
+  g.clearRect(0, 0, 512, 96);
+  g.fillStyle = 'rgba(0,0,0,0.55)'; g.beginPath(); g.roundRect(8, 8, 496, 80, 40); g.fill();
+  g.fillStyle = '#f2f2f6'; g.font = '300 40px Inter Tight, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(txt, 256, 50);
+  toastTex.needsUpdate = true; toastT = 4;
+}
+
 function applyState(state) {
   checkCode(state);
+  showToast(state?.humeur ? `Reçu : ${state.humeur}` : 'Reçu');
   // chaque envoi fait repartir du début les mondes qui évoluent avec le temps
   restart = 4; perteDist = 0;
   const p = sanitize(resolve(state));
@@ -88,6 +99,12 @@ scene.background = new THREE.Color(0x000000);
 const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.05, 1000);
 camera.position.set(0, 1.6, 0);
 scene.add(camera);
+const toastCv = document.createElement('canvas'); toastCv.width = 512; toastCv.height = 96;
+const toastTex = new THREE.CanvasTexture(toastCv);
+const toast = new THREE.Sprite(new THREE.SpriteMaterial({ map: toastTex, transparent: true, depthTest: false, opacity: 0 }));
+toast.scale.set(0.5, 0.094, 1); toast.position.set(0, -0.32, -1.1); toast.renderOrder = 10;
+camera.add(toast);
+let toastT = 0;
 
 const EYE = 1.6;
 const ORB_POS = new THREE.Vector3(0, 1.45, -2.4);
@@ -506,6 +523,7 @@ function frame() {
 
   // peur : les murs se rapprochent, très lentement
   restart = Math.max(0, restart - dt);
+  toastT = Math.max(0, toastT - dt); toast.material.opacity = Math.min(1, toastT);
   shrink = restart > 0 ? Math.max(0, shrink - dt * 0.15) : cur.presence > 0.05 ? Math.min(0.42, shrink + dt * cur.presence / 220) : Math.max(0, shrink - dt * 0.05);
   // peur de perdre : la lueur s'éloigne de plus en plus vite, jusqu'à l'horizon
   perteDist = cur.perte > 0.5 ? Math.min(140, perteDist + dt * (0.12 + perteDist * 0.035)) : Math.max(0, perteDist - dt * 6);
