@@ -1,5 +1,7 @@
 {
   "humeur": "amour",
-  "reglages": {},
+  "reglages": {
+    "transition": 6
+  },
   "code": "f29e3b0"
 }
