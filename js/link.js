@@ -20,7 +20,7 @@ export function createLink({ onState, onStatus }) {
   const api = repo && `https://api.github.com/repos/${repo}/contents/state.json?ref=main`;
   const raw = repo && `https://raw.githubusercontent.com/${repo}/main/state.json`;
   let rawFails = 0;
-  let lastText = null, timer = null, paused = false, fallbackUntil = 0, lastOk = 0;
+  let lastT = 0, lastText = null, timer = null, paused = false, fallbackUntil = 0, lastOk = 0;
 
   async function fetchState() {
     if (raw && rawFails < 3) {
@@ -50,8 +50,10 @@ export function createLink({ onState, onStatus }) {
       const { text, via } = await fetchState();
       lastOk = Date.now();
       if (text !== lastText) {
-        lastText = text;
-        onState(JSON.parse(text));
+        const st = JSON.parse(text);
+        // certains serveurs de GitHub renvoient parfois une ancienne copie : on ignore tout état plus vieux
+        const n = Number(st.t) || 0;
+        if (n >= lastT) { lastT = n; lastText = text; onState(st); }
       }
       onStatus(`Connecté (${via})`);
     } catch (e) {

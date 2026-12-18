@@ -12,7 +12,7 @@ for i in $(seq 1 60); do
   sleep 5
 done
 [ "$STATE" = "success" ] || { echo "Pages n'a pas fini de publier, réessaie plus tard."; exit 1; }
-jq --arg c "${SHA:0:7}" '.code = $c' state.json > state.tmp && mv state.tmp state.json
+jq --arg c "${SHA:0:7}" --argjson t "$(date +%s%3N)" '.code = $c | .t = $t' state.json > state.tmp && mv state.tmp state.json
 git add state.json
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -qm "mise à jour"
 git -c push.negotiate=true push -q 2>&1 | grep -v negotiation || true
