@@ -157,20 +157,20 @@ const boxMat = new THREE.ShaderMaterial({
         float wallM=(1.0-floorM)*(1.0-smoothstep(-0.05,0.0,vW.y-2.0*uHalf.y+0.05));
         float u=abs(abs(vW.x)-uHalf.x)<abs(abs(vW.z)-uHalf.z)?vW.z:vW.x;
         float v=vW.y;
-        float cw=0.16, col=floor(u/cw);
+        float cw=0.11, col=floor(u/cw);
         float h=fract(sin(col*91.7+3.1)*437.58);
         float lx=(fract(u/cw)-0.5)*cw+0.025*sin(v*3.0+h*20.0);
         float P=1.6+h*2.4, sp=0.04+0.1*h;
         float ph=fract((v+uTime*sp)/P+h)*P;
-        float head=smoothstep(0.016,0.006,length(vec2(lx,(ph-0.02)*0.8)));
-        float trail=smoothstep(0.005,0.0,abs(lx))*smoothstep(0.45,0.03,ph)*0.4;
+        float head=smoothstep(0.02,0.008,length(vec2(lx,(ph-0.025)*0.7)));
+        float trail=smoothstep(0.007,0.0,abs(lx))*smoothstep(0.7,0.03,ph)*0.55;
         vec2 gc=floor(vec2(u,v)*14.0); vec2 gl=fract(vec2(u,v)*14.0)-0.5;
         float hh=fract(sin(dot(gc,vec2(12.9898,78.233)))*43758.5453);
         float dots=step(0.86,hh)*smoothstep(0.16,0.06,length(gl+vec2(hh-0.9,0.0)*2.0));
         float drops=(head+trail+dots*0.6)*wallM;
         vec3 grey=vec3(0.32,0.35,0.4);
         c=mix(c,c+grey*0.18*(0.6+0.4*smoothstep(0.0,2.5,v)),uPluie);
-        c+=mix(uB,vec3(0.85,0.9,1.0),0.5)*drops*uPluie*(0.35+0.4*uLum);
+        c+=mix(uB,vec3(0.85,0.9,1.0),0.5)*drops*uPluie*(0.7+0.6*uLum);
       }
       // vitre : on voit dehors, mais la paroi est bien là (reflets, voile)
       if(uVitre>0.01){

@@ -1,7 +1,8 @@
 // Lien en direct avec Claude.
 // Claude écrit state.json dans le dépôt GitHub ; la page le relit toutes les quelques secondes.
-// Source principale : l'API GitHub (à jour immédiatement après un commit).
-// Repli : le state.json servi par GitHub Pages (30 à 60 s de retard), si l'API refuse.
+// Source principale : raw.githubusercontent.com avec une adresse unique à chaque lecture
+// (pas de cache, pas de limite de 60 lectures par heure).
+// Replis : l'API GitHub, puis le state.json servi par GitHub Pages.
 
 function repoFromLocation() {
   const q = new URLSearchParams(location.search).get('depot');
@@ -17,9 +18,19 @@ function repoFromLocation() {
 export function createLink({ onState, onStatus }) {
   const repo = repoFromLocation();
   const api = repo && `https://api.github.com/repos/${repo}/contents/state.json?ref=main`;
+  const raw = repo && `https://raw.githubusercontent.com/${repo}/main/state.json`;
+  let rawFails = 0;
   let lastText = null, timer = null, paused = false, fallbackUntil = 0, lastOk = 0;
 
   async function fetchState() {
+    if (raw && rawFails < 3) {
+      try {
+        const r = await fetch(`${raw}?t=${Date.now()}${Math.random().toString(36).slice(2, 6)}`, { cache: 'no-store' });
+        if (r.ok) { rawFails = 0; return { text: await r.text(), via: 'direct' }; }
+        rawFails++;
+      } catch (e) { rawFails++; }
+      if (rawFails >= 3) setTimeout(() => { rawFails = 0; }, 5 * 60 * 1000);
+    }
     const useApi = api && Date.now() > fallbackUntil;
     const url = useApi ? api : `state.json?t=${Date.now()}`;
     const res = await fetch(url, useApi
@@ -46,7 +57,7 @@ export function createLink({ onState, onStatus }) {
     } catch (e) {
       onStatus(Date.now() - lastOk > 20000 ? 'Hors ligne, nouvel essai…' : 'Connecté');
     }
-    timer = setTimeout(tick, Date.now() < fallbackUntil ? 6000 : 3000);
+    timer = setTimeout(tick, rawFails < 3 ? 2000 : Date.now() < fallbackUntil ? 6000 : 3000);
   }
 
   return {
