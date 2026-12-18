@@ -69,7 +69,8 @@ function showToast(txt) {
 
 function applyState(state) {
   checkCode(state);
-  showToast(state?.humeur ? `Reçu : ${state.humeur}` : 'Reçu');
+  // Plus de message « Reçu : … » dans le casque (demande d'Oswaldo, 2026-12-18).
+  // Pour le remettre : showToast(state?.humeur ? `Reçu : ${state.humeur}` : 'Reçu');
   // chaque envoi fait repartir du début les mondes qui évoluent avec le temps
   restart = 4; perteDist = 0;
   // renvoyer la même humeur la fait renaître : retour au noir, puis elle réapparaît
