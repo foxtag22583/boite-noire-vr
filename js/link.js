@@ -62,6 +62,27 @@ export function createLink({ onState, onStatus }) {
     timer = setTimeout(tick, rawFails < 3 ? 2000 : Date.now() < fallbackUntil ? 6000 : 3000);
   }
 
+  // Servie par le Raspberry Pi : le Pi pousse chaque changement instantanément.
+  function handle(text) {
+    if (text === lastText) return;
+    const st = JSON.parse(text);
+    const n = Number(st.t) || 0;
+    if (n >= lastT) { lastT = n; lastText = text; onState(st); }
+  }
+  if (!repo && 'EventSource' in window) {
+    let es = null;
+    return {
+      start() {
+        paused = false;
+        es = new EventSource('events');
+        es.onmessage = e => { if (!paused) { try { handle(e.data); } catch (err) {} } };
+        es.onopen = () => onStatus('Connecté au Pi (instantané)');
+        es.onerror = () => onStatus('Pi injoignable, nouvel essai…');
+      },
+      pause() { paused = true; es?.close(); },
+    };
+  }
+
   return {
     start() { paused = false; clearTimeout(timer); tick(); },
     pause() { paused = true; clearTimeout(timer); },

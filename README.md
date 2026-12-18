@@ -36,6 +36,18 @@ Après avoir poussé du code, lancer `scripts/publier-code.sh` : il attend que G
 puis écrit le nouveau `code` dans `state.json`. La page du casque le voit, se recharge seule,
 et le navigateur du Quest la remet directement en VR.
 
+## Relais Raspberry Pi (plus rapide)
+
+Sur le Pi, une seule commande :
+
+```
+curl -fsSL https://raw.githubusercontent.com/foxtag22583/boite-noire-vr/main/pi/installer.sh | bash
+```
+
+Le Pi sert la page en HTTPS, surveille GitHub chaque seconde et prévient le casque instantanément.
+Dans le Quest, ouvrir l'adresse affichée à la fin (`https://IP-du-Pi:8443/`) et accepter le certificat.
+Le service redémarre tout seul avec le Pi (`sudo systemctl status boite-noire` pour vérifier).
+
 ## Fichiers
 
 - `index.html` : la page et l'écran d'accueil
