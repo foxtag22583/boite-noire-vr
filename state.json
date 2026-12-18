@@ -1,6 +1,8 @@
 {
   "humeur": "solitude",
-  "reglages": {},
-  "t": 1797628412411,
+  "reglages": {
+    "transition": 13
+  },
+  "t": 1797628417696,
   "code": "40ba84b"
 }
