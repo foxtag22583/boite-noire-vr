@@ -1,6 +1,8 @@
 {
   "humeur": "curiosite",
-  "reglages": {},
-  "t": 1797627792625,
+  "reglages": {
+    "transition": 9
+  },
+  "t": 1797627852608,
   "code": "a52325e"
 }
