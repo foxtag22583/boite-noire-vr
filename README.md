@@ -25,7 +25,7 @@ Tout passe par `state.json` dans ce dépôt :
 - `humeur` : une des ambiances de `js/presets.js` (vide, calme, calmeProfond, sousleau, joie, tristesse, colere, jalousie, jalousieAbstraite, peur, peurPerte, solitude, curiosite, claude, anxiete, emerveillement, amour, nostalgie).
 - `reglages` : n'importe quel paramètre à ajuster par-dessus (liste commentée dans `js/presets.js`).
 - `message` (facultatif) : une phrase affichée devant soi, au-dessus de l'orbe (texte seul, 80 caractères max).
-  L'enlever du fichier la fait disparaître en douceur. Attention : le fichier est public.
+  L'enlever du fichier la fait disparaître en douceur. Changer seulement le texte (même humeur, mêmes réglages) ne fait pas repasser la scène au noir. Attention : le fichier est public.
 
 Pour l'écrire : `scripts/humeur.sh tristesse '{"lumiere":0.8}'` (nécessite `gh` connecté avec accès en écriture).
 

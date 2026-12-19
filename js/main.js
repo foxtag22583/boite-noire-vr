@@ -71,12 +71,20 @@ function applyState(state) {
   checkCode(state);
   // Plus de message « Reçu : … » dans le casque (demande d'Oswaldo, 2026-12-18).
   // Pour le remettre : showToast(state?.humeur ? `Reçu : ${state.humeur}` : 'Reçu');
+  const p = sanitize(resolve(state));
+  // Même humeur, mêmes réglages, seul le texte change : on change juste le texte,
+  // sans retour au noir ni redémarrage du monde (demande d'Oswaldo, 2026-12-19).
+  const mood = JSON.stringify([state?.humeur ?? null, state?.reglages ?? null]);
+  if (mood === lastMood && cleanMsg(state?.message) !== msgText) {
+    setMessage(state?.message, p.couleurA);
+    return;
+  }
+  lastMood = mood;
   // chaque envoi fait repartir du début les mondes qui évoluent avec le temps
   restart = 4; perteDist = 0;
-  // renvoyer la même humeur la fait renaître : retour au noir, puis elle réapparaît
+  // renvoyer la même humeur (même texte) la fait renaître : retour au noir, puis elle réapparaît
   if (state?.humeur && state.humeur === lastHumeur) fade = 0;
   lastHumeur = state?.humeur;
-  const p = sanitize(resolve(state));
   Object.assign(target, p);
   for (const k of COL_KEYS) tgtCol[k].set(p[k]);
   audio.setChord(p.note, ACCORDS[p.accord], p.transition);
@@ -135,8 +143,13 @@ function drawMessage(txt, glow) {
   g.shadowBlur = 10; g.fillText(txt, x, y);
   msgTex.needsUpdate = true;
 }
+
+function cleanMsg(m) {
+  return typeof m === 'string' ? m.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+}
+
 function setMessage(m, glow) {
-  const txt = typeof m === 'string' ? m.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+  const txt = cleanMsg(m);
   if (txt === msgText) return;
   msgText = txt;
   if (!txt) return; // l'ancien texte reste dessiné le temps de s'effacer
@@ -541,7 +554,7 @@ scene.add(particles);
 // ---------------------------------------------------------------------------
 const audio = createAudio(ORB_POS);
 const clock = new THREE.Clock();
-let lastHumeur = null, restart = 0, shrink = 0, perteDist = 0, flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
+let lastHumeur = null, lastMood = null, restart = 0, shrink = 0, perteDist = 0, flash = 0, breath = 0, noiseT = 0, rise = 0, spin = 0, chaosT = 0, fade = 0;
 const tmp = new THREE.Color();
 
 function frame() {
