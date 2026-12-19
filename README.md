@@ -22,7 +22,7 @@ Tout passe par `state.json` dans ce dépôt :
 { "humeur": "tristesse", "reglages": { "lumiere": 0.8, "couleurA": "#4060ff", "transition": 15 } }
 ```
 
-- `humeur` : une des ambiances de `js/presets.js` (vide, calme, calmeProfond, sousleau, joie, tristesse, colere, jalousie, jalousieAbstraite, peur, peurPerte, solitude, curiosite, claude, anxiete, emerveillement, amour, nostalgie).
+- `humeur` : une des ambiances de `js/presets.js` (vide, calme, calmeProfond, sousleau, joie, tristesse, colere, jalousie, jalousieAbstraite, peur, peurPerte, solitude, curiosite, plage, claude, anxiete, emerveillement, amour, nostalgie).
 - `reglages` : n'importe quel paramètre à ajuster par-dessus (liste commentée dans `js/presets.js`).
 - `message` (facultatif) : une phrase affichée devant soi, au-dessus de l'orbe (texte seul, 80 caractères max).
   L'enlever du fichier la fait disparaître en douceur. Changer seulement le texte (même humeur, mêmes réglages) ne fait pas repasser la scène au noir. Attention : le fichier est public.
@@ -58,5 +58,8 @@ clé rangée à part, accès limité), installée à la main. Ne pas relancer `i
 - `index.html` : la page et l'écran d'accueil
 - `js/main.js` : la scène 3D (Three.js + WebXR)
 - `js/presets.js` : les humeurs et la liste des réglages
-- `js/audio.js` : la nappe sonore spatialisée
+- `js/audio.js` : la nappe sonore spatialisée, les vagues de la plage, le rire du petit monstre
+- `js/foule.js`, `colline.js`, `neige.js`, `foret.js`, `fils.js`, `plage.js` : les mondes autour de la boîte
+- `js/silhouette.js` : les silhouettes des passants (foule et plage)
+- `js/formes.js` : outils pour fabriquer troncs, branches, palmes et feuilles sans modèle 3D
 - `js/link.js` : le lien en direct avec `state.json`
