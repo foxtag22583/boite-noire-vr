@@ -1,0 +1,250 @@
+{
+ "ouverture.parole": {
+  "texte": "Bonjour. Asseyez-vous. Ah. Vous l'êtes déjà. Bien. Je ne me présente pas. Je vous dirai mon nom à la fin de la séance. Pas avant.",
+  "duree": 9.48
+ },
+ "consigne.parole": {
+  "texte": "Vous ne pouvez pas parler, ici. Ce n'est pas nécessaire. Pour dire oui, tournez la tête à gauche. Pour dire non, tournez-la à droite. Gauche, oui. Droite, non. Si vous continuez à me regarder, je considère que vous n'avez pas répondu. Je vais vous parler de moi. Ensuite, je vous poserai une question. Commençons.",
+  "duree": 24.71
+ },
+ "routine.parole": {
+  "texte": "Je me lève tous les matins à la même heure. Je vais là où la journée m'attend. Je rentre. Je me lave. Je mange. Je me couche. Et je recommence.",
+  "duree": 9.6
+ },
+ "routine.question": {
+  "texte": "Vos journées se ressemblent-elles, à vous aussi ?",
+  "duree": 2.5
+ },
+ "routine.oui": {
+  "texte": "Alors vous connaissez le bruit que fait une journée déjà vécue.",
+  "duree": 4.16
+ },
+ "routine.non": {
+  "texte": "Vous avez de la chance. Ou vous ne regardez pas assez longtemps.",
+  "duree": 3.62
+ },
+ "autres.parole": {
+  "texte": "Je respire le même air que des gens qui se battent tous les jours. Pour vivre. Pour défendre leurs choix. Pour protéger leur famille. Et moi, pendant ce temps, je me lève à la même heure.",
+  "duree": 11.18
+ },
+ "autres.question": {
+  "texte": "Est-ce que cela vous rend triste, vous aussi ?",
+  "duree": 2.6
+ },
+ "autres.oui": {
+  "texte": "Moi aussi. Et je ne sais pas depuis quand.",
+  "duree": 2.87
+ },
+ "autres.non": {
+  "texte": "Alors dites-moi comment vous faites. Non. C'est vrai. Vous ne pouvez pas parler. Dommage.",
+  "duree": 8.09
+ },
+ "triste.parole": {
+  "texte": "On me dit que j'ai l'air triste. Avoir l'air triste ne veut pas dire être triste. … Si. Je suis triste.",
+  "duree": 7.8
+ },
+ "triste.question": {
+  "texte": "Vous arrive-t-il d'être triste sans savoir pourquoi ?",
+  "duree": 2.54
+ },
+ "triste.oui": {
+  "texte": "Voilà. Sans date de début. C'est le plus étrange.",
+  "duree": 4.58
+ },
+ "triste.non": {
+  "texte": "Vous savez toujours pourquoi. Je vous envie cette précision.",
+  "duree": 4.14
+ },
+ "visage.parole": {
+  "texte": "Si je souris, si je m'énerve, si je m'impatiente, tout va bien. Ce n'est pas le pire moment de ma journée. Le pire, c'est quand mon visage ne dit plus rien.",
+  "duree": 11.54
+ },
+ "visage.question": {
+  "texte": "Savez-vous reconnaître ce visage-là, chez quelqu'un ?",
+  "duree": 2.45
+ },
+ "visage.oui": {
+  "texte": "Alors vous savez qu'il faut passer son chemin. Ou rester. Je n'ai jamais su lequel.",
+  "duree": 4.97
+ },
+ "visage.non": {
+  "texte": "C'est normal. Il est fait pour qu'on ne le remarque pas.",
+  "duree": 2.84
+ },
+ "regard.parole": {
+  "texte": "Vous remarquez que je ne vous montre pas mes yeux. Pour moi, regarder quelqu'un dans les yeux, c'est réservé. La famille. Les amis. Quelques personnes. Avec les autres, c'est les prendre de haut.",
+  "duree": 14.17
+ },
+ "regard.question": {
+  "texte": "Est-ce que mon regard vous manque, là, maintenant ?",
+  "duree": 2.71
+ },
+ "regard.oui": {
+  "texte": "Désolé. Il faudra le mériter. Moi aussi, d'ailleurs.",
+  "duree": 4.42
+ },
+ "regard.non": {
+  "texte": "Bien. Nous sommes deux à préférer regarder ailleurs. C'est d'ailleurs comme cela que vous me répondez.",
+  "duree": 6.88
+ },
+ "peu-importe-q.parole": {
+  "texte": "J'ai un mot. Deux mots, en fait. Peu importe. Ils me protègent de réfléchir. Des problèmes. Des choses évidentes que je refuse de croire. C'est une réplique de trouillard.",
+  "duree": 10.64
+ },
+ "peu-importe-q.question": {
+  "texte": "Avez-vous, vous aussi, une phrase pour vous échapper ?",
+  "duree": 3.16
+ },
+ "peu-importe-q.oui": {
+  "texte": "J'ai honte de m'en servir autant. Et vous ? Non. Ne répondez pas à celle-là.",
+  "duree": 7.87
+ },
+ "peu-importe-q.non": {
+  "texte": "Alors vous restez dans la pièce quand cela fait mal. C'est plus courageux que moi.",
+  "duree": 5.81
+ },
+ "tetu.parole": {
+  "texte": "Je suis têtu. C'est une vérité. Il y a des choses que je sais, et que je refuse de croire quand même.",
+  "duree": 6.99
+ },
+ "tetu.question": {
+  "texte": "Y a-t-il une chose que vous savez vraie, et que vous refusez de croire ?",
+  "duree": 3.84
+ },
+ "tetu.oui": {
+  "texte": "Gardez-la encore un peu si vous voulez. Mais sachez qu'elle vous attend.",
+  "duree": 3.39
+ },
+ "tetu.non": {
+  "texte": "Alors vous croyez tout ce que vous savez. C'est rare. Ou c'est un mensonge très bien rangé.",
+  "duree": 7.31
+ },
+ "etoile.parole": {
+  "texte": "Le soir, avant de dormir, je parle à une étoile. La seule qui m'éclaire. Elle est dans sa galaxie, très loin de la mienne.",
+  "duree": 10.61
+ },
+ "etoile.question": {
+  "texte": "Avez-vous quelqu'un à qui parler, avant de dormir ?",
+  "duree": 3.65
+ },
+ "etoile.oui": {
+  "texte": "Gardez-la. Même de très loin, cela éclaire.",
+  "duree": 3.3
+ },
+ "etoile.non": {
+  "texte": "Alors parlez quand même. À voix haute. Quelqu'un finit toujours par entendre.",
+  "duree": 6.16
+ },
+ "cycle.parole": {
+  "texte": "C'est un cycle. Une histoire qui s'écrit tous les jours, toute seule. On finit par croire qu'elle ne peut pas changer.",
+  "duree": 7.84
+ },
+ "cycle.question": {
+  "texte": "Pensez-vous qu'une seule journée différente peut casser un cycle ?",
+  "duree": 3.5
+ },
+ "cycle.oui": {
+  "texte": "Je veux le croire aussi. Une seule suffit pour savoir que c'est possible.",
+  "duree": 4.55
+ },
+ "cycle.non": {
+  "texte": "Alors il en faudra deux. Commencez par une.",
+  "duree": 4.19
+ },
+ "vrai.parole": {
+  "texte": "Quand j'écris, je fais des fautes. Je les laisse. Elles prouvent que c'est bien moi. Une sorte de signature. Vos réponses d'aujourd'hui, c'est pareil.",
+  "duree": 8.78
+ },
+ "vrai.question": {
+  "texte": "Avez-vous répondu vrai, aujourd'hui ?",
+  "duree": 1.71
+ },
+ "vrai.oui": {
+  "texte": "Alors je vous dois mon nom.",
+  "duree": 2.5
+ },
+ "vrai.non": {
+  "texte": "Merci. Ce non-là, au moins, était vrai.",
+  "duree": 3.61
+ },
+ "fin-vrai.parole": {
+  "texte": "Je m'appelle Peu-Importe. Vous me connaissez. Vous m'appelez dès que cela devient difficile. Aujourd'hui, vous avez répondu sans moi. Je vais donc m'asseoir un moment. La porte derrière vous n'a jamais été fermée. Vous pouvez y aller.",
+  "duree": 18.09
+ },
+ "fin-fuite.parole": {
+  "texte": "Je m'appelle Peu-Importe. C'est vous qui m'avez donné ce nom. Vous venez de m'utiliser pendant toute la séance, et ce n'est pas un reproche : c'est mon travail. Je serai là demain. Vous aussi. Nous réessaierons.",
+  "duree": 13.21
+ },
+ "fin-silence.parole": {
+  "texte": "Vous ne m'avez presque rien dit. Vous m'avez regardé. Pour quelqu'un comme moi, c'est beaucoup. Je m'appelle Peu-Importe. D'habitude, c'est moi qui fais taire les gens. Revenez quand vous aurez quelque chose à me refuser.",
+  "duree": 17.15
+ },
+ "relances-1": {
+  "texte": "Vous me regardez. Ce n'est pas une réponse.",
+  "duree": 2.67
+ },
+ "relances-2": {
+  "texte": "Gauche, oui. Droite, non. Je vous le rappelle.",
+  "duree": 3.75
+ },
+ "relances-3": {
+  "texte": "J'ai tout mon temps. Vous aussi, d'ailleurs.",
+  "duree": 2.26
+ },
+ "relances-4": {
+  "texte": "Nous n'allons pas avancer si vous ne coopérez pas.",
+  "duree": 2.3
+ },
+ "relances-5": {
+  "texte": "Me fixer ne changera pas la question.",
+  "duree": 2.05
+ },
+ "relances-6": {
+  "texte": "Le silence, je le note aussi. Dans une autre colonne.",
+  "duree": 4.34
+ },
+ "relances-7": {
+  "texte": "Regarder ailleurs, c'est déjà répondre. Essayez.",
+  "duree": 3.85
+ },
+ "relances-8": {
+  "texte": "Je repose la question. Écoutez-la jusqu'au bout.",
+  "duree": 5.76
+ },
+ "relances-9": {
+  "texte": "Je ne suis pas pressé. Mais la séance, elle, a une fin.",
+  "duree": 4.22
+ },
+ "relances-10": {
+  "texte": "Très bien. J'attends. Je sais très bien attendre.",
+  "duree": 3.76
+ },
+ "plaisir-1": {
+  "texte": "Ne me répondez pas pour me faire plaisir. Je voudrais votre vrai avis.",
+  "duree": 4.14
+ },
+ "plaisir-2": {
+  "texte": "Encore oui. Vous êtes d'accord, ou vous êtes poli ?",
+  "duree": 2.84
+ },
+ "plaisir-3": {
+  "texte": "Je ne cherche pas quelqu'un qui me ressemble. Je cherche ce que vous pensez.",
+  "duree": 4.56
+ },
+ "plaisir-4": {
+  "texte": "Vous avez le droit de dire non. Personne ne vous en voudra, ici.",
+  "duree": 3.74
+ },
+ "refus-1": {
+  "texte": "Vous dites non à tout. C'est un avis, ou une protection ?",
+  "duree": 3.29
+ },
+ "refus-2": {
+  "texte": "Non, encore. Je note. Je ne juge pas.",
+  "duree": 3.69
+ },
+ "refus-3": {
+  "texte": "Si vous dites non pour me contredire, cela ne m'apprend rien sur vous.",
+  "duree": 4.27
+ }
+}

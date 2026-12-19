@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boîte noire · planche des dessins</title>
+<style>
+  body { margin: 0; padding: 16px; background: #05070a; color: #cfe9e2; font: 15px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 1.2rem; font-weight: 500; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  figure { margin: 0; } canvas { width: 100%; height: auto; display: block; background: #06100f; border-radius: 6px; }
+  figcaption { font-size: 0.8rem; color: #8fa9a2; padding: 3px 2px; }
+</style>
+</head>
+<body>
+<h1>Les dessins du petit écran, un par étape</h1>
+<div class="grille" id="grille"></div>
+<script type="module">
+// Planche de contrôle : tous les dessins de l'écran, animés. Elle sert à les relire d'un coup d'œil.
+import { DESSINS, Plume } from './js/dessins.js';
+const cases = Object.keys(DESSINS).filter(k => k.includes('/')).map(cle => {
+  const c = document.createElement('canvas'); c.width = 320; c.height = 200;
+  const f = document.createElement('figure'), l = document.createElement('figcaption'); l.textContent = cle; f.append(c, l); document.getElementById('grille').append(f);
+  return [cle, c.getContext('2d')];
+});
+function image(ms) {
+  const t = ms / 1000;
+  for (const [cle, g] of cases) {
+    g.clearRect(0, 0, 320, 200); const P = new Plume(); DESSINS[cle](P, t);
+    g.strokeStyle = g.fillStyle = '#d6f3ea'; g.lineCap = g.lineJoin = 'round';
+    for (const tr of P.traits) {
+      if (tr.point) { g.beginPath(); g.arc(tr.point[0] * 2, tr.point[1] * 2, tr.point[2] * 2, 0, 6.3); g.fill(); continue; }
+      g.lineWidth = 1.5 * tr.ep; g.setLineDash(tr.tirets ? [4, 4] : []); g.beginPath(); tr.pts.forEach((p, i) => i ? g.lineTo(p[0] * 2, p[1] * 2) : g.moveTo(p[0] * 2, p[1] * 2)); g.stroke();
+    }
+  }
+  requestAnimationFrame(image);
+}
+requestAnimationFrame(image);
+</script>
+</body>
+</html>

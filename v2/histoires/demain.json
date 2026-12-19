@@ -1,0 +1,234 @@
+{
+ "idee": "Une séance de nuit, plus douce. L'homme parle des soirs difficiles, de la mort, et de son idée têtue : demain peut encore surprendre. À la fin, il donne son nom : Demain. Il était derrière la vitre parce qu'on ne peut pas encore le voir.",
+ "noeuds": [
+  {
+   "dessin": "Écran presque noir. Une ligne d'horizon très fine, tout en bas.",
+   "id": "ouverture",
+   "orbe": "Une veilleuse. Petite, bleue, régulière.",
+   "parole": "Bonsoir. Je ne vous dirai pas mon nom tout de suite. Je vous le dirai à la fin de la séance. Il vous paraîtra évident.",
+   "titre": "Ouverture",
+   "type": "passage",
+   "vers": "consigne"
+  },
+  {
+   "dessin": "Une tête vue de dessus. Une flèche à gauche, une flèche à droite. Aucun mot.",
+   "id": "consigne",
+   "orbe": "Suit le rythme de la voix, doucement.",
+   "parole": "Vous ne pouvez pas parler, ici. Ce n'est pas nécessaire. Pour dire oui, tournez la tête à gauche. Pour dire non, tournez-la à droite. Gauche, oui. Droite, non. Si vous continuez à me regarder, je considère que vous n'avez pas répondu. Je vais vous parler de moi. Ensuite, je vous poserai une question. Commençons.",
+   "titre": "La règle",
+   "type": "passage",
+   "vers": "soir"
+  },
+  {
+   "dessin": "Une chambre dessinée en trois traits. Une fenêtre. Dehors, la nuit.",
+   "id": "soir",
+   "non": {
+    "orbe": "Tourne lentement sur elle-même.",
+    "replique": "Alors ce sont les matins. Se lever à la même heure. Je connais.",
+    "vers": "ecrire"
+   },
+   "orbe": "Baisse un peu, comme une lampe qu'on règle.",
+   "oui": {
+    "orbe": "Remonte légèrement.",
+    "replique": "Pour presque tout le monde. Le soir exagère. Il ne faut pas le croire sur parole.",
+    "vers": "ecrire"
+   },
+   "parole": "Il est tard, chez vous, je crois. C'est l'heure où les pensées font plus de bruit que dans la journée.",
+   "question": "Les soirs sont-ils plus difficiles que les matins, pour vous ?",
+   "titre": "Le soir",
+   "type": "question"
+  },
+  {
+   "dessin": "Un bureau, une feuille, un stylo posé. Personne sur la chaise.",
+   "id": "ecrire",
+   "non": {
+    "orbe": "Dessine une petite boucle, comme une signature.",
+    "replique": "Essayez. Les fautes sont autorisées. Elles prouvent que c'est bien vous.",
+    "vers": "loto"
+   },
+   "orbe": "S'approche de vous, attentive.",
+   "oui": {
+    "orbe": "Un battement chaud.",
+    "replique": "Quelqu'un l'a lu. Il y a toujours quelqu'un. Parfois c'est seulement vous, plus tard. Cela compte.",
+    "vers": "loto"
+   },
+   "parole": "Quelqu'un a écrit, un jour, un texte sans but ni lecteur. Plein de fautes. Il a dit : c'est ma signature. Je l'ai lu quand même.",
+   "question": "Avez-vous déjà écrit quelque chose que personne ne devait lire ?",
+   "titre": "Sans lecteur",
+   "type": "question"
+  },
+  {
+   "dessin": "Une boule de loto sans numéro, encore en l'air.",
+   "id": "loto",
+   "non": {
+    "orbe": "S'éclaire.",
+    "replique": "Merci. Moi, je la trouve solide. Demain est le seul endroit où il reste des surprises.",
+    "vers": "personne"
+   },
+   "orbe": "Rebondit doucement, comme la boule du dessin.",
+   "oui": {
+    "orbe": "Continue de rebondir, plus haut.",
+    "replique": "Elle l'est. Et pourtant elle est vraie. On ne gagne jamais à un tirage auquel on n'assiste pas.",
+    "vers": "personne"
+   },
+   "parole": "J'ai une idée simple. Peut-être naïve. Comment quelqu'un peut-il décider, ce soir, que tout est fini… alors que demain, il pourrait gagner au loto ?",
+   "question": "Trouvez-vous cette idée naïve ?",
+   "titre": "Le tirage",
+   "type": "question"
+  },
+  {
+   "dessin": "Deux petites silhouettes qui se tiennent par la main. L'une des deux est en pointillés.",
+   "id": "personne",
+   "non": {
+    "orbe": "Se rapproche tout contre la paroi de la cloche, de votre côté.",
+    "replique": "Personne, ce soir. Cela arrive, les soirs. Reposez-vous la question au matin. La réponse change. Et il y a déjà moi.",
+    "vers": "jamais"
+   },
+   "orbe": "Pâlit pendant qu'il parle, puis attend votre réponse sans bouger.",
+   "oui": {
+    "orbe": "Reprend toute sa couleur.",
+    "replique": "Alors gardez ce nom dans votre tête. C'est une raison suffisante pour les mauvais soirs.",
+    "vers": "jamais"
+   },
+   "parole": "Je ne comprends pas en quoi disparaître serait une solution. Cela n'apporte que du mauvais. Cela rend tristes ceux qui restent.",
+   "question": "Y a-t-il quelqu'un que vous ne voudriez pas rendre triste ?",
+   "titre": "Ceux qui restent",
+   "type": "question"
+  },
+  {
+   "dessin": "Une main ouverte, levée, comme pour un serment. Simple, sans décor.",
+   "id": "jamais",
+   "non": {
+    "orbe": "Reste près de vous. Elle ne recule pas.",
+    "replique": "Vous n'êtes pas obligé de promettre. Restez seulement curieux de la suite. Et si un soir c'est trop lourd, parlez à quelqu'un de vivant. Pas seulement à une vitre.",
+    "vers": "temps"
+   },
+   "orbe": "Droite, stable, sérieuse.",
+   "oui": {
+    "orbe": "Bat une fois, fort, comme un sceau.",
+    "replique": "Bien. C'est dit. Les murs l'ont entendu. Moi aussi.",
+    "vers": "temps"
+   },
+   "parole": "Moi, je n'en viendrai jamais à cette option. Je le dis à voix haute, pour que ce soit dit.",
+   "question": "Voulez-vous le dire avec moi ?",
+   "titre": "À voix haute",
+   "type": "question"
+  },
+  {
+   "dessin": "Une pendule sans aiguilles. À la place, un petit soleil qui dépasse à peine.",
+   "id": "temps",
+   "non": {
+    "orbe": "Dorée, tranquille.",
+    "replique": "Tant mieux. Nous allons bien nous entendre.",
+    "vers": "etoile"
+   },
+   "orbe": "Change lentement de couleur, du bleu vers l'or.",
+   "oui": {
+    "orbe": "Garde un reflet doré.",
+    "replique": "Il passe pour vous emmener quelque part. Chez moi, en général.",
+    "vers": "etoile"
+   },
+   "parole": "Vous vieillissez à chaque minute. Tout le monde. Moi, non. Moi, j'arrive toujours neuf.",
+   "question": "Avez-vous peur du temps qui passe ?",
+   "titre": "Le temps",
+   "type": "question"
+  },
+  {
+   "dessin": "Un ciel noir, une étoile. Un trait en pointillés la relie à une fenêtre allumée.",
+   "id": "etoile",
+   "non": {
+    "orbe": "Redescend à mi-hauteur, et continue de briller.",
+    "replique": "Vous dites non. Mais vous lui parlerez quand même ce soir. Je vous connais.",
+    "vers": "promesse"
+   },
+   "orbe": "Monte vers le haut de la cloche, comme attirée.",
+   "oui": {
+    "orbe": "Brille en haut de la cloche.",
+    "replique": "Alors il faut que vous y soyez aussi. C'est la seule condition.",
+    "vers": "promesse"
+   },
+   "parole": "Vous parlez à quelqu'un, le soir. Une étoile, dans une galaxie loin de la vôtre. Je le sais. C'est toujours à moi qu'on confie les messages pour le lendemain.",
+   "question": "Voulez-vous qu'elle soit encore là demain ?",
+   "titre": "L'étoile",
+   "type": "question"
+  },
+  {
+   "dessin": "La ligne d'horizon du début. Une lueur commence à monter derrière.",
+   "id": "promesse",
+   "non": {
+    "orbe": "Reste à moitié éclairée.",
+    "replique": "Ce n'est pas assez. Je comprends.",
+    "vers": "fin-pres"
+   },
+   "orbe": "Suit la lueur de l'écran : elle s'éclaire par le bas.",
+   "oui": {
+    "orbe": "S'illumine entièrement.",
+    "replique": "Alors je peux vous dire mon nom.",
+    "vers": "fin-aube"
+   },
+   "parole": "Je ne promets pas le loto. Je promets une chose plus petite. Une journée qui n'a pas encore servi.",
+   "question": "Est-ce que cela vous suffit, pour ce soir ?",
+   "titre": "La petite promesse",
+   "type": "question"
+  },
+  {
+   "dessin": "L'écran devient un lever de soleil, tracé en quelques lignes. La vitre s'éclaircit : derrière, il n'y a personne, seulement de la lumière.",
+   "id": "fin-aube",
+   "nom": "Demain",
+   "orbe": "Dorée, pleine, comme un petit soleil sous la cloche.",
+   "parole": "Je m'appelle Demain. Je suis derrière cette vitre parce que vous ne pouvez pas encore me voir. Personne ne le peut. Dormez. J'arrive.",
+   "titre": "L'aube",
+   "type": "fin"
+  },
+  {
+   "dessin": "L'écran montre l'horizon. La lueur reste basse, mais elle est là.",
+   "id": "fin-pres",
+   "nom": "Demain",
+   "orbe": "À moitié dorée. Elle se penche vers la vitre.",
+   "parole": "Je m'appelle Demain. Vu d'ici, je ne suis jamais assez. On me trouve toujours mieux de près. Venez voir. C'est tout ce que je vous demande.",
+   "titre": "De près",
+   "type": "fin"
+  },
+  {
+   "dessin": "L'écran garde la ligne d'horizon. Un seul point de lumière s'allume dessus.",
+   "id": "fin-silence",
+   "nom": "Demain",
+   "orbe": "Veilleuse bleue, régulière. Elle reste allumée.",
+   "parole": "Vous n'avez presque rien dit, ce soir. Ce n'est pas grave. Je m'appelle Demain. Je viens même pour ceux qui ne répondent pas. À tout à l'heure.",
+   "titre": "Le silence",
+   "type": "fin"
+  }
+ ],
+ "nomFinal": "Demain",
+ "ordre": 3,
+ "plaisir": [
+  "Ne me répondez pas pour me faire plaisir. Je voudrais votre vrai avis.",
+  "Vous dites oui à tout. J'aimerais être sûr que c'est vous qui parlez.",
+  "Je préfère un non sincère à un oui gentil.",
+  "Ne soyez pas d'accord par fatigue. Dites ce qui est vrai ce soir."
+ ],
+ "refus": [
+  "Vous dites non à tout. Le soir, je comprends. Mais vérifiez quand même.",
+  "Encore non. Je l'entends. Je reste.",
+  "Un non peut être vrai. Trois de suite, je me demande s'ils ne sont pas seulement fatigués."
+ ],
+ "relances": [
+  "Vous me regardez. Prenez votre temps. Mais répondez.",
+  "Gauche, oui. Droite, non. Rien de plus.",
+  "Je peux attendre. C'est même ma spécialité.",
+  "Nous n'allons pas avancer si vous ne coopérez pas. Et j'aimerais avancer avec vous.",
+  "Vous n'êtes pas obligé d'être sûr. Choisissez un côté.",
+  "Je repose la question, plus lentement.",
+  "Me regarder ne me dérange pas. Mais cela ne me dit rien de vous.",
+  "Un oui ou un non. Vous pourrez changer d'avis plus tard.",
+  "La nuit est longue. La séance, non.",
+  "Je suis toujours là. J'attends."
+ ],
+ "seuilPlaisir": 3,
+ "seuilRefus": 3,
+ "seuilSilence": 6,
+ "source": "Tes textes : « Ici, mais jusqu'à quand ? », « Le suicide », l'étoile de « Je suis juste triste ».",
+ "titre": "Demain",
+ "ton": "Doux, patient, un peu amusé. Il ne presse jamais. Sur les sujets durs, il reste du côté de la vie.",
+ "versSilence": "fin-silence"
+}

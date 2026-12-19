@@ -1,0 +1,218 @@
+{
+ "ouverture.parole": {
+  "texte": "Bonsoir. Je ne vous dirai pas mon nom tout de suite. Je vous le dirai à la fin de la séance. Il vous paraîtra évident.",
+  "duree": 7.89
+ },
+ "consigne.parole": {
+  "texte": "Vous ne pouvez pas parler, ici. Ce n'est pas nécessaire. Pour dire oui, tournez la tête à gauche. Pour dire non, tournez-la à droite. Gauche, oui. Droite, non. Si vous continuez à me regarder, je considère que vous n'avez pas répondu. Je vais vous parler de moi. Ensuite, je vous poserai une question. Commençons.",
+  "duree": 24.71
+ },
+ "soir.parole": {
+  "texte": "Il est tard, chez vous, je crois. C'est l'heure où les pensées font plus de bruit que dans la journée.",
+  "duree": 6.37
+ },
+ "soir.question": {
+  "texte": "Les soirs sont-ils plus difficiles que les matins, pour vous ?",
+  "duree": 3.01
+ },
+ "soir.oui": {
+  "texte": "Pour presque tout le monde. Le soir exagère. Il ne faut pas le croire sur parole.",
+  "duree": 5.03
+ },
+ "soir.non": {
+  "texte": "Alors ce sont les matins. Se lever à la même heure. Je connais.",
+  "duree": 6.0
+ },
+ "ecrire.parole": {
+  "texte": "Quelqu'un a écrit, un jour, un texte sans but ni lecteur. Plein de fautes. Il a dit : c'est ma signature. Je l'ai lu quand même.",
+  "duree": 9.25
+ },
+ "ecrire.question": {
+  "texte": "Avez-vous déjà écrit quelque chose que personne ne devait lire ?",
+  "duree": 3.75
+ },
+ "ecrire.oui": {
+  "texte": "Quelqu'un l'a lu. Il y a toujours quelqu'un. Parfois c'est seulement vous, plus tard. Cela compte.",
+  "duree": 6.35
+ },
+ "ecrire.non": {
+  "texte": "Essayez. Les fautes sont autorisées. Elles prouvent que c'est bien vous.",
+  "duree": 4.2
+ },
+ "loto.parole": {
+  "texte": "J'ai une idée simple. Peut-être naïve. Comment quelqu'un peut-il décider, ce soir, que tout est fini… alors que demain, il pourrait gagner au loto ?",
+  "duree": 10.82
+ },
+ "loto.question": {
+  "texte": "Trouvez-vous cette idée naïve ?",
+  "duree": 1.73
+ },
+ "loto.oui": {
+  "texte": "Elle l'est. Et pourtant elle est vraie. On ne gagne jamais à un tirage auquel on n'assiste pas.",
+  "duree": 5.56
+ },
+ "loto.non": {
+  "texte": "Merci. Moi, je la trouve solide. Demain est le seul endroit où il reste des surprises.",
+  "duree": 6.28
+ },
+ "personne.parole": {
+  "texte": "Je ne comprends pas en quoi disparaître serait une solution. Cela n'apporte que du mauvais. Cela rend tristes ceux qui restent.",
+  "duree": 7.84
+ },
+ "personne.question": {
+  "texte": "Y a-t-il quelqu'un que vous ne voudriez pas rendre triste ?",
+  "duree": 2.94
+ },
+ "personne.oui": {
+  "texte": "Alors gardez ce nom dans votre tête. C'est une raison suffisante pour les mauvais soirs.",
+  "duree": 5.82
+ },
+ "personne.non": {
+  "texte": "Personne, ce soir. Cela arrive, les soirs. Reposez-vous la question au matin. La réponse change. Et il y a déjà moi.",
+  "duree": 10.33
+ },
+ "jamais.parole": {
+  "texte": "Moi, je n'en viendrai jamais à cette option. Je le dis à voix haute, pour que ce soit dit.",
+  "duree": 4.85
+ },
+ "jamais.question": {
+  "texte": "Voulez-vous le dire avec moi ?",
+  "duree": 2.39
+ },
+ "jamais.oui": {
+  "texte": "Bien. C'est dit. Les murs l'ont entendu. Moi aussi.",
+  "duree": 3.7
+ },
+ "jamais.non": {
+  "texte": "Vous n'êtes pas obligé de promettre. Restez seulement curieux de la suite. Et si un soir c'est trop lourd, parlez à quelqu'un de vivant. Pas seulement à une vitre.",
+  "duree": 10.18
+ },
+ "temps.parole": {
+  "texte": "Vous vieillissez à chaque minute. Tout le monde. Moi, non. Moi, j'arrive toujours neuf.",
+  "duree": 6.69
+ },
+ "temps.question": {
+  "texte": "Avez-vous peur du temps qui passe ?",
+  "duree": 1.66
+ },
+ "temps.oui": {
+  "texte": "Il passe pour vous emmener quelque part. Chez moi, en général.",
+  "duree": 5.69
+ },
+ "temps.non": {
+  "texte": "Tant mieux. Nous allons bien nous entendre.",
+  "duree": 2.82
+ },
+ "etoile.parole": {
+  "texte": "Vous parlez à quelqu'un, le soir. Une étoile, dans une galaxie loin de la vôtre. Je le sais. C'est toujours à moi qu'on confie les messages pour le lendemain.",
+  "duree": 11.23
+ },
+ "etoile.question": {
+  "texte": "Voulez-vous qu'elle soit encore là demain ?",
+  "duree": 3.14
+ },
+ "etoile.oui": {
+  "texte": "Alors il faut que vous y soyez aussi. C'est la seule condition.",
+  "duree": 4.19
+ },
+ "etoile.non": {
+  "texte": "Vous dites non. Mais vous lui parlerez quand même ce soir. Je vous connais.",
+  "duree": 5.98
+ },
+ "promesse.parole": {
+  "texte": "Je ne promets pas le loto. Je promets une chose plus petite. Une journée qui n'a pas encore servi.",
+  "duree": 8.67
+ },
+ "promesse.question": {
+  "texte": "Est-ce que cela vous suffit, pour ce soir ?",
+  "duree": 2.13
+ },
+ "promesse.oui": {
+  "texte": "Alors je peux vous dire mon nom.",
+  "duree": 2.83
+ },
+ "promesse.non": {
+  "texte": "Ce n'est pas assez. Je comprends.",
+  "duree": 2.01
+ },
+ "fin-aube.parole": {
+  "texte": "Je m'appelle Demain. Je suis derrière cette vitre parce que vous ne pouvez pas encore me voir. Personne ne le peut. Dormez. J'arrive.",
+  "duree": 8.54
+ },
+ "fin-pres.parole": {
+  "texte": "Je m'appelle Demain. Vu d'ici, je ne suis jamais assez. On me trouve toujours mieux de près. Venez voir. C'est tout ce que je vous demande.",
+  "duree": 9.36
+ },
+ "fin-silence.parole": {
+  "texte": "Vous n'avez presque rien dit, ce soir. Ce n'est pas grave. Je m'appelle Demain. Je viens même pour ceux qui ne répondent pas. À tout à l'heure.",
+  "duree": 9.91
+ },
+ "relances-1": {
+  "texte": "Vous me regardez. Prenez votre temps. Mais répondez.",
+  "duree": 3.41
+ },
+ "relances-2": {
+  "texte": "Gauche, oui. Droite, non. Rien de plus.",
+  "duree": 4.62
+ },
+ "relances-3": {
+  "texte": "Je peux attendre. C'est même ma spécialité.",
+  "duree": 3.81
+ },
+ "relances-4": {
+  "texte": "Nous n'allons pas avancer si vous ne coopérez pas. Et j'aimerais avancer avec vous.",
+  "duree": 3.84
+ },
+ "relances-5": {
+  "texte": "Vous n'êtes pas obligé d'être sûr. Choisissez un côté.",
+  "duree": 6.85
+ },
+ "relances-6": {
+  "texte": "Je repose la question, plus lentement.",
+  "duree": 3.42
+ },
+ "relances-7": {
+  "texte": "Me regarder ne me dérange pas. Mais cela ne me dit rien de vous.",
+  "duree": 3.77
+ },
+ "relances-8": {
+  "texte": "Un oui ou un non. Vous pourrez changer d'avis plus tard.",
+  "duree": 3.33
+ },
+ "relances-9": {
+  "texte": "La nuit est longue. La séance, non.",
+  "duree": 3.07
+ },
+ "relances-10": {
+  "texte": "Je suis toujours là. J'attends.",
+  "duree": 3.97
+ },
+ "plaisir-1": {
+  "texte": "Ne me répondez pas pour me faire plaisir. Je voudrais votre vrai avis.",
+  "duree": 4.14
+ },
+ "plaisir-2": {
+  "texte": "Vous dites oui à tout. J'aimerais être sûr que c'est vous qui parlez.",
+  "duree": 3.67
+ },
+ "plaisir-3": {
+  "texte": "Je préfère un non sincère à un oui gentil.",
+  "duree": 2.28
+ },
+ "plaisir-4": {
+  "texte": "Ne soyez pas d'accord par fatigue. Dites ce qui est vrai ce soir.",
+  "duree": 3.82
+ },
+ "refus-1": {
+  "texte": "Vous dites non à tout. Le soir, je comprends. Mais vérifiez quand même.",
+  "duree": 6.02
+ },
+ "refus-2": {
+  "texte": "Encore non. Je l'entends. Je reste.",
+  "duree": 4.29
+ },
+ "refus-3": {
+  "texte": "Un non peut être vrai. Trois de suite, je me demande s'ils ne sont pas seulement fatigués.",
+  "duree": 8.11
+ }
+}

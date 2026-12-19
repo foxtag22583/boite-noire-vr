@@ -1,0 +1,272 @@
+{
+ "idee": "Un examinateur précis et curieux teste vos réactions, comme toi tu testes celles des autres. Il parle du cerveau, des idées, des questions qui ne devraient pas exister. À la fin, on comprend qu'il est votre propre cerveau, et que la salle, c'est l'intérieur.",
+ "noeuds": [
+  {
+   "dessin": "Écran de contrôle : une ligne plate qui défile, comme un appareil qui attend un signal.",
+   "id": "ouverture",
+   "orbe": "Posée au centre de la cloche. Stable. Une lueur de veille.",
+   "parole": "Séance numéro… peu importe le numéro. Bonjour. Je ne vous dirai pas qui je suis. Pas maintenant. À la fin de la séance, vous aurez mon nom. Vous verrez, il est court.",
+   "titre": "Ouverture",
+   "type": "passage",
+   "vers": "consigne"
+  },
+  {
+   "dessin": "Une tête vue de dessus. Deux flèches, une à gauche, une à droite. Aucun mot.",
+   "id": "consigne",
+   "orbe": "Pulse deux fois : une fois vers la gauche, une fois vers la droite.",
+   "parole": "Vous ne pouvez pas parler, ici. Ce n'est pas nécessaire. Pour dire oui, tournez la tête à gauche. Pour dire non, tournez-la à droite. Gauche, oui. Droite, non. Si vous continuez à me regarder, je considère que vous n'avez pas répondu. Je vais vous parler de moi. Ensuite, je vous poserai une question. Commençons.",
+   "titre": "Le protocole",
+   "type": "passage",
+   "vers": "test"
+  },
+  {
+   "dessin": "Un doigt qui pousse un verre vers le bord d'une table. Autour, des yeux qui regardent.",
+   "id": "test",
+   "non": {
+    "orbe": "Se redresse, un peu raide.",
+    "replique": "Jamais ? Alors vous devinez. Ou vous n'osez pas.",
+    "vers": "attention"
+   },
+   "orbe": "Penche d'un côté, comme une tête curieuse.",
+   "oui": {
+    "orbe": "Frétille, amusée.",
+    "replique": "Bien sûr. Sinon, comment savoir s'il faut s'abstenir la prochaine fois ?",
+    "vers": "attention"
+   },
+   "parole": "Je suis curieux. C'est tout. Je crois. Je me demande comment les gens réagiraient. À un geste. À une idée. À un refus. Alors je fais des choses stupides. Pour voir.",
+   "question": "Avez-vous déjà fait une bêtise, juste pour voir la réaction des autres ?",
+   "titre": "Le test",
+   "type": "question"
+  },
+  {
+   "dessin": "Un petit bonhomme sur une scène vide. Un seul projecteur. Personne dans la salle.",
+   "id": "attention",
+   "non": {
+    "orbe": "Reste grande, tranquille.",
+    "replique": "Merci. Je le range dans la colonne des choses qui me rassurent.",
+    "vers": "salle"
+   },
+   "orbe": "Grossit un peu, comme pour être vue.",
+   "oui": {
+    "orbe": "Rétrécit, vexée.",
+    "replique": "Alors nous sommes nombreux à avoir ce défaut. Vous êtes venu jusqu'ici, après tout.",
+    "vers": "salle"
+   },
+   "parole": "On me dit : tu veux de l'attention. Je réponds : je suis curieux. Ce n'est peut-être pas si différent.",
+   "question": "Pensez-vous que vouloir de l'attention est un défaut ?",
+   "titre": "L'attention",
+   "type": "question"
+  },
+  {
+   "dessin": "Le plan de la salle vue de dessus : la chaise, la cloche, la vitre. Un œil dessiné au plafond.",
+   "id": "salle",
+   "non": {
+    "orbe": "Se détourne, comme prise en faute.",
+    "replique": "Pourtant je note tout. Même la vitesse à laquelle vous tournez la tête.",
+    "vers": "atout"
+   },
+   "orbe": "S'arrête net. C'est elle qu'on vient de nommer.",
+   "oui": {
+    "orbe": "Se tourne vers vous et bat une fois, fort.",
+    "replique": "Vous l'êtes. Mais pas seulement par moi. Regardez la cloche.",
+    "vers": "atout"
+   },
+   "parole": "Cette salle est un test. Vous l'aviez compris. Presque aucun meuble. Une chaise. Une cloche de verre. Et vous.",
+   "question": "Vous sentez-vous observé ?",
+   "titre": "La salle",
+   "type": "question"
+  },
+  {
+   "dessin": "Une ampoule allumée. Son fil descend et se transforme en main.",
+   "id": "atout",
+   "non": {
+    "orbe": "Garde quelques éclats, puis s'apaise.",
+    "replique": "Alors vos idées sont sages. Ou vous ne les écoutez pas jusqu'au bout.",
+    "vers": "merci"
+   },
+   "orbe": "S'assombrit. Des éclats rapides la traversent.",
+   "oui": {
+    "orbe": "Se calme. La lumière revient, stable.",
+    "replique": "Une idée n'est pas un geste. Entre les deux, il y a une porte. C'est moi qui la tiens.",
+    "vers": "merci"
+   },
+   "parole": "Le cerveau. Le meilleur atout de l'homme. … Mmh. Parfois, c'est à cause de lui que des gens se font du mal. Une idée, qui devient un geste.",
+   "question": "Avez-vous déjà eu peur d'une de vos propres idées ?",
+   "titre": "L'atout",
+   "type": "question"
+  },
+  {
+   "dessin": "Une fenêtre dans la nuit. À l'intérieur, une petite lampe qui tient bon.",
+   "id": "merci",
+   "non": {
+    "orbe": "Reste dorée, patiente.",
+    "replique": "Pas encore. Elle garde cela pour le jour où il le faudra.",
+    "vers": "frigo"
+   },
+   "orbe": "Chaude, dorée. Elle respire plus large.",
+   "oui": {
+    "orbe": "Brille un instant plus fort, comme si on l'avait remerciée.",
+    "replique": "Alors vous lui devez un merci, vous aussi. Dites-le. Dans votre tête, justement.",
+    "vers": "frigo"
+   },
+   "parole": "Mais c'est aussi grâce à lui que des gens restent. Qu'ils ne s'éteignent pas. Qu'ils trouvent une raison, à trois heures du matin. Merci, d'ailleurs.",
+   "question": "Votre tête vous a-t-elle déjà sorti d'une mauvaise nuit ?",
+   "titre": "Merci",
+   "type": "question"
+  },
+  {
+   "dessin": "Un réfrigérateur entrouvert. Un trait de lumière sort par la fente.",
+   "id": "frigo",
+   "non": {
+    "orbe": "Clignote une fois, et vous regarde.",
+    "replique": "Un réaliste. Vous pensez qu'une lumière a besoin d'un témoin.",
+    "vers": "mort"
+   },
+   "orbe": "S'éteint presque… puis se rallume, comme pour faire la blague.",
+   "oui": {
+    "orbe": "Reste allumée, fière.",
+    "replique": "Un optimiste. Vous pensez que les choses continuent quand on ne les regarde pas.",
+    "vers": "mort"
+   },
+   "parole": "Je me pose des questions qui ne devraient pas exister. La lumière du réfrigérateur. Quand je ferme la porte, est-ce qu'elle s'éteint ? On ne peut pas le savoir. On n'est plus là pour voir.",
+   "question": "Pensez-vous qu'elle reste allumée ?",
+   "titre": "Le réfrigérateur",
+   "type": "question"
+  },
+  {
+   "dessin": "La même porte de réfrigérateur, fermée. Un point d'interrogation dessiné dessus.",
+   "id": "mort",
+   "non": {
+    "orbe": "Se détend, soulagée.",
+    "replique": "Très bien. Je respecte. Nous parlerons du temps, alors. C'est le même sujet, en plus poli.",
+    "vers": "temps"
+   },
+   "orbe": "Baisse d'intensité. Elle écoute de très près.",
+   "oui": {
+    "orbe": "Remonte doucement.",
+    "replique": "Merci. On m'a souvent répondu non. En parler ne la fait pas venir. Se taire ne la fait pas partir non plus.",
+    "vers": "vieillir"
+   },
+   "parole": "Je me pose la même question pour moi. Si je m'éteins, est-ce que tout s'arrête ? Ou est-ce seulement la porte qui se ferme ?",
+   "question": "Avons-nous le droit de parler de la mort, ici ?",
+   "titre": "Le droit d'en parler",
+   "type": "question"
+  },
+  {
+   "dessin": "Un sablier. Dans la moitié du bas, les grains dessinent une petite pousse.",
+   "id": "vieillir",
+   "non": {
+    "orbe": "Petite, mais elle ne quitte pas vos yeux.",
+    "replique": "Pas aujourd'hui. Cela arrive. Restez quand même. La curiosité revient sans prévenir.",
+    "vers": "connaitre"
+   },
+   "orbe": "Très basse pendant qu'il parle. Elle remonte d'un coup sur la dernière phrase.",
+   "oui": {
+    "orbe": "Vive, joyeuse presque.",
+    "replique": "Voilà. La curiosité. C'est elle qui me garde ici. Je vous l'avais dit au début : je suis curieux, c'est tout.",
+    "vers": "connaitre"
+   },
+   "parole": "Je vieillis à chaque minute. Je deviens plus lent à chaque seconde. On me dit : c'est parce qu'un jour tu vas mourir. Alors je demande : pourquoi attendre ? Et je trouve la réponse tout seul. Parce que demain n'a pas encore été essayé.",
+   "question": "Êtes-vous curieux de demain ?",
+   "titre": "Vieillir",
+   "type": "question"
+  },
+  {
+   "dessin": "Une horloge dont les chiffres sont remplacés par de petites boîtes fermées.",
+   "id": "temps",
+   "non": {
+    "orbe": "Garde son rythme, obstinée.",
+    "replique": "Pas aujourd'hui. Cela arrive. Restez quand même. La curiosité revient sans prévenir.",
+    "vers": "connaitre"
+   },
+   "orbe": "Bat au rythme d'une seconde. Tic. Tac.",
+   "oui": {
+    "orbe": "Accélère un peu, impatiente.",
+    "replique": "Moi aussi. C'est même la seule chose qui me garde ici. Je suis curieux, c'est tout.",
+    "vers": "connaitre"
+   },
+   "parole": "Parlons du temps. Chaque minute, je suis un peu plus vieux. Un peu plus lent. Je ne m'en plains pas. Je le constate. Il reste des minutes, et elles n'ont pas encore servi.",
+   "question": "Êtes-vous curieux de ce qu'elles contiennent ?",
+   "titre": "Le temps",
+   "type": "question"
+  },
+  {
+   "dessin": "Deux profils face à face. Ce sont exactement les mêmes.",
+   "id": "connaitre",
+   "non": {
+    "orbe": "Redescend, calme.",
+    "replique": "C'est normal aussi.",
+    "vers": "fin-inconnu"
+   },
+   "orbe": "Monte tout en haut de la cloche. Elle sait déjà la réponse.",
+   "oui": {
+    "orbe": "Rayonne.",
+    "replique": "C'est normal.",
+    "vers": "fin-reconnu"
+   },
+   "parole": "Vous n'avez pas dit un mot depuis le début. Vous tournez la tête, c'est tout. Et pourtant, j'ai l'impression de vous connaître depuis toujours.",
+   "question": "Avez-vous l'impression de me connaître, vous aussi ?",
+   "titre": "Se connaître",
+   "type": "question"
+  },
+  {
+   "dessin": "L'écran montre le plan de la salle. Il rétrécit : la salle tient dans le dessin d'une tête. La vitre s'éclaircit : en face, la même chaise, vide.",
+   "id": "fin-reconnu",
+   "nom": "Système",
+   "orbe": "Douce, pleine. La cloche se soulève de quelques centimètres.",
+   "parole": "Je m'appelle Système. Votre cerveau, si vous préférez. Cette salle, c'est l'intérieur. La cloche, c'est ce que je protège. Je vous pose des questions toute la journée, et la nuit aussi, pardon. Aujourd'hui, pour une fois, vous m'avez répondu. Merci, d'ailleurs.",
+   "titre": "Reconnu",
+   "type": "fin"
+  },
+  {
+   "dessin": "L'écran montre une tête de profil, avec un point d'interrogation à l'intérieur. Le point se transforme en petite lampe.",
+   "id": "fin-inconnu",
+   "nom": "Système",
+   "orbe": "Clignote lentement, comme un clin d'œil.",
+   "parole": "On ne regarde jamais son propre cerveau. Je m'appelle Système. C'est moi qui vous parle quand il n'y a personne. Nous nous reverrons. Cette nuit, vers trois heures, probablement. Je tâcherai d'être aimable.",
+   "titre": "Pas encore",
+   "type": "fin"
+  },
+  {
+   "dessin": "L'écran affiche la ligne plate du début. Elle fait un seul petit pic.",
+   "id": "fin-silence",
+   "nom": "Système",
+   "orbe": "Stable, en veille. Elle attend la prochaine séance.",
+   "parole": "Résultat du test : le sujet n'a presque rien répondu. Je m'appelle Système. Je suis votre cerveau, et je parle tout seul depuis tout à l'heure. Ce n'est pas nouveau. Revenez me contredire.",
+   "titre": "Le silence",
+   "type": "fin"
+  }
+ ],
+ "nomFinal": "Système",
+ "ordre": 2,
+ "plaisir": [
+  "Ne me répondez pas pour me faire plaisir. Je voudrais votre vrai avis.",
+  "Trois oui. Statistiquement, c'est suspect.",
+  "Un sujet qui dit toujours oui ne m'apprend rien. Contredisez-moi, si vous le pensez.",
+  "Je ne note pas vos réponses sur vingt. Dites ce que vous pensez."
+ ],
+ "refus": [
+  "Trois non. Vous résistez au test, ou à moi ?",
+  "Encore non. Intéressant. Je change de stylo.",
+  "Dire non à tout, c'est aussi une manière de ne rien dire."
+ ],
+ "relances": [
+  "Pas de réponse. Je le note quand même.",
+  "Gauche, oui. Droite, non. Le protocole est simple.",
+  "Vous me fixez. C'est une donnée, pas une réponse.",
+  "Nous n'allons pas avancer si vous ne coopérez pas.",
+  "J'ai une colonne pour les silences. Elle se remplit.",
+  "Je repose la question. Mot pour mot.",
+  "Vous testez ma patience. Bien joué. Je fais pareil avec les gens.",
+  "Regarder ailleurs ne coûte rien. Essayez à gauche. Ou à droite.",
+  "Le test continue même quand vous ne faites rien. Surtout quand vous ne faites rien.",
+  "J'attends. Je mesure aussi combien de temps j'attends."
+ ],
+ "seuilPlaisir": 3,
+ "seuilRefus": 3,
+ "seuilSilence": 6,
+ "source": "Tes textes : « Je veux l'attention ? », « Mon système », « Question sans réponse ».",
+ "titre": "Le système",
+ "ton": "Net, curieux, un peu joueur. Il prend des notes. Il ne s'attendrit qu'à la fin.",
+ "versSilence": "fin-silence"
+}

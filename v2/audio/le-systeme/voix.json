@@ -1,0 +1,250 @@
+{
+ "ouverture.parole": {
+  "texte": "Séance numéro… peu importe le numéro. Bonjour. Je ne vous dirai pas qui je suis. Pas maintenant. À la fin de la séance, vous aurez mon nom. Vous verrez, il est court.",
+  "duree": 12.72
+ },
+ "consigne.parole": {
+  "texte": "Vous ne pouvez pas parler, ici. Ce n'est pas nécessaire. Pour dire oui, tournez la tête à gauche. Pour dire non, tournez-la à droite. Gauche, oui. Droite, non. Si vous continuez à me regarder, je considère que vous n'avez pas répondu. Je vais vous parler de moi. Ensuite, je vous poserai une question. Commençons.",
+  "duree": 24.71
+ },
+ "test.parole": {
+  "texte": "Je suis curieux. C'est tout. Je crois. Je me demande comment les gens réagiraient. À un geste. À une idée. À un refus. Alors je fais des choses stupides. Pour voir.",
+  "duree": 11.41
+ },
+ "test.question": {
+  "texte": "Avez-vous déjà fait une bêtise, juste pour voir la réaction des autres ?",
+  "duree": 5.03
+ },
+ "test.oui": {
+  "texte": "Bien sûr. Sinon, comment savoir s'il faut s'abstenir la prochaine fois ?",
+  "duree": 4.94
+ },
+ "test.non": {
+  "texte": "Jamais ? Alors vous devinez. Ou vous n'osez pas.",
+  "duree": 3.88
+ },
+ "attention.parole": {
+  "texte": "On me dit : tu veux de l'attention. Je réponds : je suis curieux. Ce n'est peut-être pas si différent.",
+  "duree": 7.38
+ },
+ "attention.question": {
+  "texte": "Pensez-vous que vouloir de l'attention est un défaut ?",
+  "duree": 3.63
+ },
+ "attention.oui": {
+  "texte": "Alors nous sommes nombreux à avoir ce défaut. Vous êtes venu jusqu'ici, après tout.",
+  "duree": 4.37
+ },
+ "attention.non": {
+  "texte": "Merci. Je le range dans la colonne des choses qui me rassurent.",
+  "duree": 4.47
+ },
+ "salle.parole": {
+  "texte": "Cette salle est un test. Vous l'aviez compris. Presque aucun meuble. Une chaise. Une cloche de verre. Et vous.",
+  "duree": 7.69
+ },
+ "salle.question": {
+  "texte": "Vous sentez-vous observé ?",
+  "duree": 1.94
+ },
+ "salle.oui": {
+  "texte": "Vous l'êtes. Mais pas seulement par moi. Regardez la cloche.",
+  "duree": 3.9
+ },
+ "salle.non": {
+  "texte": "Pourtant je note tout. Même la vitesse à laquelle vous tournez la tête.",
+  "duree": 4.46
+ },
+ "atout.parole": {
+  "texte": "Le cerveau. Le meilleur atout de l'homme. … Mmh. Parfois, c'est à cause de lui que des gens se font du mal. Une idée, qui devient un geste.",
+  "duree": 11.33
+ },
+ "atout.question": {
+  "texte": "Avez-vous déjà eu peur d'une de vos propres idées ?",
+  "duree": 2.5
+ },
+ "atout.oui": {
+  "texte": "Une idée n'est pas un geste. Entre les deux, il y a une porte. C'est moi qui la tiens.",
+  "duree": 8.2
+ },
+ "atout.non": {
+  "texte": "Alors vos idées sont sages. Ou vous ne les écoutez pas jusqu'au bout.",
+  "duree": 3.9
+ },
+ "merci.parole": {
+  "texte": "Mais c'est aussi grâce à lui que des gens restent. Qu'ils ne s'éteignent pas. Qu'ils trouvent une raison, à trois heures du matin. Merci, d'ailleurs.",
+  "duree": 8.97
+ },
+ "merci.question": {
+  "texte": "Votre tête vous a-t-elle déjà sorti d'une mauvaise nuit ?",
+  "duree": 3.24
+ },
+ "merci.oui": {
+  "texte": "Alors vous lui devez un merci, vous aussi. Dites-le. Dans votre tête, justement.",
+  "duree": 4.99
+ },
+ "merci.non": {
+  "texte": "Pas encore. Elle garde cela pour le jour où il le faudra.",
+  "duree": 5.26
+ },
+ "frigo.parole": {
+  "texte": "Je me pose des questions qui ne devraient pas exister. La lumière du réfrigérateur. Quand je ferme la porte, est-ce qu'elle s'éteint ? On ne peut pas le savoir. On n'est plus là pour voir.",
+  "duree": 11.8
+ },
+ "frigo.question": {
+  "texte": "Pensez-vous qu'elle reste allumée ?",
+  "duree": 1.69
+ },
+ "frigo.oui": {
+  "texte": "Un optimiste. Vous pensez que les choses continuent quand on ne les regarde pas.",
+  "duree": 4.27
+ },
+ "frigo.non": {
+  "texte": "Un réaliste. Vous pensez qu'une lumière a besoin d'un témoin.",
+  "duree": 4.31
+ },
+ "mort.parole": {
+  "texte": "Je me pose la même question pour moi. Si je m'éteins, est-ce que tout s'arrête ? Ou est-ce seulement la porte qui se ferme ?",
+  "duree": 8.71
+ },
+ "mort.question": {
+  "texte": "Avons-nous le droit de parler de la mort, ici ?",
+  "duree": 2.5
+ },
+ "mort.oui": {
+  "texte": "Merci. On m'a souvent répondu non. En parler ne la fait pas venir. Se taire ne la fait pas partir non plus.",
+  "duree": 6.75
+ },
+ "mort.non": {
+  "texte": "Très bien. Je respecte. Nous parlerons du temps, alors. C'est le même sujet, en plus poli.",
+  "duree": 5.51
+ },
+ "vieillir.parole": {
+  "texte": "Je vieillis à chaque minute. Je deviens plus lent à chaque seconde. On me dit : c'est parce qu'un jour tu vas mourir. Alors je demande : pourquoi attendre ? Et je trouve la réponse tout seul. Parce que demain n'a pas encore été essayé.",
+  "duree": 16.01
+ },
+ "vieillir.question": {
+  "texte": "Êtes-vous curieux de demain ?",
+  "duree": 2.82
+ },
+ "vieillir.oui": {
+  "texte": "Voilà. La curiosité. C'est elle qui me garde ici. Je vous l'avais dit au début : je suis curieux, c'est tout.",
+  "duree": 8.54
+ },
+ "vieillir.non": {
+  "texte": "Pas aujourd'hui. Cela arrive. Restez quand même. La curiosité revient sans prévenir.",
+  "duree": 5.97
+ },
+ "temps.parole": {
+  "texte": "Parlons du temps. Chaque minute, je suis un peu plus vieux. Un peu plus lent. Je ne m'en plains pas. Je le constate. Il reste des minutes, et elles n'ont pas encore servi.",
+  "duree": 14.49
+ },
+ "temps.question": {
+  "texte": "Êtes-vous curieux de ce qu'elles contiennent ?",
+  "duree": 1.88
+ },
+ "temps.oui": {
+  "texte": "Moi aussi. C'est même la seule chose qui me garde ici. Je suis curieux, c'est tout.",
+  "duree": 5.66
+ },
+ "temps.non": {
+  "texte": "Pas aujourd'hui. Cela arrive. Restez quand même. La curiosité revient sans prévenir.",
+  "duree": 5.97
+ },
+ "connaitre.parole": {
+  "texte": "Vous n'avez pas dit un mot depuis le début. Vous tournez la tête, c'est tout. Et pourtant, j'ai l'impression de vous connaître depuis toujours.",
+  "duree": 8.74
+ },
+ "connaitre.question": {
+  "texte": "Avez-vous l'impression de me connaître, vous aussi ?",
+  "duree": 2.43
+ },
+ "connaitre.oui": {
+  "texte": "C'est normal.",
+  "duree": 1.13
+ },
+ "connaitre.non": {
+  "texte": "C'est normal aussi.",
+  "duree": 1.58
+ },
+ "fin-reconnu.parole": {
+  "texte": "Je m'appelle Système. Votre cerveau, si vous préférez. Cette salle, c'est l'intérieur. La cloche, c'est ce que je protège. Je vous pose des questions toute la journée, et la nuit aussi, pardon. Aujourd'hui, pour une fois, vous m'avez répondu. Merci, d'ailleurs.",
+  "duree": 16.96
+ },
+ "fin-inconnu.parole": {
+  "texte": "On ne regarde jamais son propre cerveau. Je m'appelle Système. C'est moi qui vous parle quand il n'y a personne. Nous nous reverrons. Cette nuit, vers trois heures, probablement. Je tâcherai d'être aimable.",
+  "duree": 18.76
+ },
+ "fin-silence.parole": {
+  "texte": "Résultat du test : le sujet n'a presque rien répondu. Je m'appelle Système. Je suis votre cerveau, et je parle tout seul depuis tout à l'heure. Ce n'est pas nouveau. Revenez me contredire.",
+  "duree": 16.4
+ },
+ "relances-1": {
+  "texte": "Pas de réponse. Je le note quand même.",
+  "duree": 2.39
+ },
+ "relances-2": {
+  "texte": "Gauche, oui. Droite, non. Le protocole est simple.",
+  "duree": 4.05
+ },
+ "relances-3": {
+  "texte": "Vous me fixez. C'est une donnée, pas une réponse.",
+  "duree": 5.66
+ },
+ "relances-4": {
+  "texte": "Nous n'allons pas avancer si vous ne coopérez pas.",
+  "duree": 2.3
+ },
+ "relances-5": {
+  "texte": "J'ai une colonne pour les silences. Elle se remplit.",
+  "duree": 3.03
+ },
+ "relances-6": {
+  "texte": "Je repose la question. Mot pour mot.",
+  "duree": 2.67
+ },
+ "relances-7": {
+  "texte": "Vous testez ma patience. Bien joué. Je fais pareil avec les gens.",
+  "duree": 4.4
+ },
+ "relances-8": {
+  "texte": "Regarder ailleurs ne coûte rien. Essayez à gauche. Ou à droite.",
+  "duree": 5.97
+ },
+ "relances-9": {
+  "texte": "Le test continue même quand vous ne faites rien. Surtout quand vous ne faites rien.",
+  "duree": 3.75
+ },
+ "relances-10": {
+  "texte": "J'attends. Je mesure aussi combien de temps j'attends.",
+  "duree": 2.75
+ },
+ "plaisir-1": {
+  "texte": "Ne me répondez pas pour me faire plaisir. Je voudrais votre vrai avis.",
+  "duree": 4.14
+ },
+ "plaisir-2": {
+  "texte": "Trois oui. Statistiquement, c'est suspect.",
+  "duree": 3.87
+ },
+ "plaisir-3": {
+  "texte": "Un sujet qui dit toujours oui ne m'apprend rien. Contredisez-moi, si vous le pensez.",
+  "duree": 6.34
+ },
+ "plaisir-4": {
+  "texte": "Je ne note pas vos réponses sur vingt. Dites ce que vous pensez.",
+  "duree": 3.09
+ },
+ "refus-1": {
+  "texte": "Trois non. Vous résistez au test, ou à moi ?",
+  "duree": 3.11
+ },
+ "refus-2": {
+  "texte": "Encore non. Intéressant. Je change de stylo.",
+  "duree": 4.1
+ },
+ "refus-3": {
+  "texte": "Dire non à tout, c'est aussi une manière de ne rien dire.",
+  "duree": 3.98
+ }
+}

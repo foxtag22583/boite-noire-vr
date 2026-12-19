@@ -53,6 +53,22 @@ Le service redémarre tout seul avec le Pi (`sudo systemctl status boite-noire` 
 Attention : le Pi actuel tourne avec une version durcie du relais (veille quand aucun casque n'est connecté,
 clé rangée à part, accès limité), installée à la main. Ne pas relancer `installer.sh` dessus : il l'écraserait.
 
+## La boîte noire V2 : la séance
+
+Une page à part, dans `v2/`, qui ne dépend pas de `state.json` : https://boite-noire.noctivore-waldo.com/v2/
+
+On est assis sur une chaise, contre le mur d'une salle blanche. En face, une vitre dépolie : on ne voit qu'une silhouette.
+Elle parle, donne son avis, pose une question. On répond avec la tête : à gauche oui, à droite non. Rien ne s'affiche,
+il le dit seulement à voix haute. Si on continue à le regarder, il relance. Il ne donne son nom qu'à la fin.
+Rien de ce qu'on répond n'est enregistré ni envoyé.
+
+- `v2/histoires/<id>.json` : les histoires (textes, suites, réactions de l'orbe, description des dessins)
+- `v2/audio/<id>/` : la voix, une réplique par fichier (fabriquée hors du dépôt), et `voix.json` (textes et durées)
+- `v2/js/salle.js` la salle, `vitre.js` la vitre et la silhouette, `orbe.js` l'orbe sous sa cloche (elle lit les réactions
+  écrites en français dans les histoires), `ecran.js` + `dessins.js` le petit écran et ses dessins, `histoire.js` le déroulé
+- `v2/planche.html` : tous les dessins de l'écran sur une page
+- Essais : `v2/?essai&vite&auto=oui` (ou `non`, `alterne`, `silence`) joue une séance en accéléré, sans le son
+
 ## Fichiers
 
 - `index.html` : la page et l'écran d'accueil

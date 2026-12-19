@@ -1,0 +1,272 @@
+{
+ "idee": "Un homme fatigué parle de ses journées qui se ressemblent, de sa tristesse sans date, et de la phrase qui lui sert à fuir. À la fin, on comprend qu'il est cette phrase.",
+ "noeuds": [
+  {
+   "dessin": "Écran éteint. Un seul point blanc qui clignote, comme un appareil en veille.",
+   "id": "ouverture",
+   "orbe": "Immobile sous la cloche. À peine une lueur.",
+   "parole": "Bonjour. Asseyez-vous. Ah. Vous l'êtes déjà. Bien. Je ne me présente pas. Je vous dirai mon nom à la fin de la séance. Pas avant.",
+   "titre": "Ouverture",
+   "type": "passage",
+   "vers": "consigne"
+  },
+  {
+   "dessin": "Une tête vue de dessus. Une flèche vers la gauche, une flèche vers la droite. Aucun mot.",
+   "id": "consigne",
+   "orbe": "S'allume doucement, comme si elle écoutait la règle.",
+   "parole": "Vous ne pouvez pas parler, ici. Ce n'est pas nécessaire. Pour dire oui, tournez la tête à gauche. Pour dire non, tournez-la à droite. Gauche, oui. Droite, non. Si vous continuez à me regarder, je considère que vous n'avez pas répondu. Je vais vous parler de moi. Ensuite, je vous poserai une question. Commençons.",
+   "titre": "La règle",
+   "type": "passage",
+   "vers": "routine"
+  },
+  {
+   "dessin": "Un petit bonhomme qui marche sur un cercle. Il repasse toujours devant la même porte.",
+   "id": "routine",
+   "non": {
+    "orbe": "Un petit sursaut, comme surprise.",
+    "replique": "Vous avez de la chance. Ou vous ne regardez pas assez longtemps.",
+    "vers": "autres"
+   },
+   "orbe": "Tourne sur elle-même, lente et régulière, comme une aiguille.",
+   "oui": {
+    "orbe": "Ralentit, puis reprend le même rythme.",
+    "replique": "Alors vous connaissez le bruit que fait une journée déjà vécue.",
+    "vers": "autres"
+   },
+   "parole": "Je me lève tous les matins à la même heure. Je vais là où la journée m'attend. Je rentre. Je me lave. Je mange. Je me couche. Et je recommence.",
+   "question": "Vos journées se ressemblent-elles, à vous aussi ?",
+   "titre": "La journée",
+   "type": "question"
+  },
+  {
+   "dessin": "Une foule de petites silhouettes qui courent. Une seule est assise, de dos.",
+   "id": "autres",
+   "non": {
+    "orbe": "Retrouve un peu de lumière.",
+    "replique": "Alors dites-moi comment vous faites. Non. C'est vrai. Vous ne pouvez pas parler. Dommage.",
+    "vers": "visage"
+   },
+   "orbe": "Se ternit. La couleur glisse vers le bleu.",
+   "oui": {
+    "orbe": "Reste bleue. Respire lentement.",
+    "replique": "Moi aussi. Et je ne sais pas depuis quand.",
+    "vers": "triste"
+   },
+   "parole": "Je respire le même air que des gens qui se battent tous les jours. Pour vivre. Pour défendre leurs choix. Pour protéger leur famille. Et moi, pendant ce temps, je me lève à la même heure.",
+   "question": "Est-ce que cela vous rend triste, vous aussi ?",
+   "titre": "Les autres",
+   "type": "question"
+  },
+  {
+   "dessin": "Un calendrier dont toutes les cases sont vides. Pas de date entourée.",
+   "id": "triste",
+   "non": {
+    "orbe": "Remonte légèrement.",
+    "replique": "Vous savez toujours pourquoi. Je vous envie cette précision.",
+    "vers": "visage"
+   },
+   "orbe": "Descend un peu dans la cloche, comme si elle pesait plus lourd.",
+   "oui": {
+    "orbe": "Un battement, un seul. Elle vous a entendu.",
+    "replique": "Voilà. Sans date de début. C'est le plus étrange.",
+    "vers": "visage"
+   },
+   "parole": "On me dit que j'ai l'air triste. Avoir l'air triste ne veut pas dire être triste. … Si. Je suis triste.",
+   "question": "Vous arrive-t-il d'être triste sans savoir pourquoi ?",
+   "titre": "Sans date",
+   "type": "question"
+  },
+  {
+   "dessin": "Trois visages simples : un sourire, une colère, puis un visage sans aucun trait.",
+   "id": "visage",
+   "non": {
+    "orbe": "Reste figée encore un instant, puis repart.",
+    "replique": "C'est normal. Il est fait pour qu'on ne le remarque pas.",
+    "vers": "regard"
+   },
+   "orbe": "Se fige complètement. Plus aucun mouvement.",
+   "oui": {
+    "orbe": "Recommence à respirer, très doucement.",
+    "replique": "Alors vous savez qu'il faut passer son chemin. Ou rester. Je n'ai jamais su lequel.",
+    "vers": "regard"
+   },
+   "parole": "Si je souris, si je m'énerve, si je m'impatiente, tout va bien. Ce n'est pas le pire moment de ma journée. Le pire, c'est quand mon visage ne dit plus rien.",
+   "question": "Savez-vous reconnaître ce visage-là, chez quelqu'un ?",
+   "titre": "Le visage",
+   "type": "question"
+  },
+  {
+   "dessin": "Deux yeux fermés. Entre les deux, une vitre.",
+   "id": "regard",
+   "non": {
+    "orbe": "Un éclat bref, presque un sourire.",
+    "replique": "Bien. Nous sommes deux à préférer regarder ailleurs. C'est d'ailleurs comme cela que vous me répondez.",
+    "vers": "peu-importe-q"
+   },
+   "orbe": "Se tourne vers la vitre, comme pour chercher les yeux de l'homme.",
+   "oui": {
+    "orbe": "Revient vers vous.",
+    "replique": "Désolé. Il faudra le mériter. Moi aussi, d'ailleurs.",
+    "vers": "peu-importe-q"
+   },
+   "parole": "Vous remarquez que je ne vous montre pas mes yeux. Pour moi, regarder quelqu'un dans les yeux, c'est réservé. La famille. Les amis. Quelques personnes. Avec les autres, c'est les prendre de haut.",
+   "question": "Est-ce que mon regard vous manque, là, maintenant ?",
+   "titre": "Le regard",
+   "type": "question"
+  },
+  {
+   "dessin": "Une porte de secours entrouverte. Au-dessus, un panneau sans texte.",
+   "id": "peu-importe-q",
+   "non": {
+    "orbe": "S'éclaire franchement.",
+    "replique": "Alors vous restez dans la pièce quand cela fait mal. C'est plus courageux que moi.",
+    "vers": "etoile"
+   },
+   "orbe": "Vacille, comme une flamme près d'une porte ouverte.",
+   "oui": {
+    "orbe": "Rougit un instant, puis se calme.",
+    "replique": "J'ai honte de m'en servir autant. Et vous ? Non. Ne répondez pas à celle-là.",
+    "vers": "tetu"
+   },
+   "parole": "J'ai un mot. Deux mots, en fait. Peu importe. Ils me protègent de réfléchir. Des problèmes. Des choses évidentes que je refuse de croire. C'est une réplique de trouillard.",
+   "question": "Avez-vous, vous aussi, une phrase pour vous échapper ?",
+   "titre": "Les deux mots",
+   "type": "question"
+  },
+  {
+   "dessin": "Un mur. Devant le mur, un petit bonhomme, les bras croisés.",
+   "id": "tetu",
+   "non": {
+    "orbe": "Un petit sursaut.",
+    "replique": "Alors vous croyez tout ce que vous savez. C'est rare. Ou c'est un mensonge très bien rangé.",
+    "vers": "etoile"
+   },
+   "orbe": "Se contracte, plus petite, plus dure.",
+   "oui": {
+    "orbe": "Se relâche lentement.",
+    "replique": "Gardez-la encore un peu si vous voulez. Mais sachez qu'elle vous attend.",
+    "vers": "etoile"
+   },
+   "parole": "Je suis têtu. C'est une vérité. Il y a des choses que je sais, et que je refuse de croire quand même.",
+   "question": "Y a-t-il une chose que vous savez vraie, et que vous refusez de croire ?",
+   "titre": "Têtu",
+   "type": "question"
+  },
+  {
+   "dessin": "Un ciel noir. Une seule étoile. En bas, une fenêtre allumée.",
+   "id": "etoile",
+   "non": {
+    "orbe": "Se rapproche de vous dans la cloche.",
+    "replique": "Alors parlez quand même. À voix haute. Quelqu'un finit toujours par entendre.",
+    "vers": "cycle"
+   },
+   "orbe": "Devient plus chaude, plus dorée. Elle monte un peu.",
+   "oui": {
+    "orbe": "Brille, tranquille.",
+    "replique": "Gardez-la. Même de très loin, cela éclaire.",
+    "vers": "cycle"
+   },
+   "parole": "Le soir, avant de dormir, je parle à une étoile. La seule qui m'éclaire. Elle est dans sa galaxie, très loin de la mienne.",
+   "question": "Avez-vous quelqu'un à qui parler, avant de dormir ?",
+   "titre": "L'étoile",
+   "type": "question"
+  },
+  {
+   "dessin": "Le cercle du début. Cette fois, le bonhomme en sort par un petit trait.",
+   "id": "cycle",
+   "non": {
+    "orbe": "Revient au cercle… puis s'en écarte quand même.",
+    "replique": "Alors il en faudra deux. Commencez par une.",
+    "vers": "vrai"
+   },
+   "orbe": "Quitte son rythme régulier. Elle hésite, puis dessine une autre courbe.",
+   "oui": {
+    "orbe": "Garde sa nouvelle courbe.",
+    "replique": "Je veux le croire aussi. Une seule suffit pour savoir que c'est possible.",
+    "vers": "vrai"
+   },
+   "parole": "C'est un cycle. Une histoire qui s'écrit tous les jours, toute seule. On finit par croire qu'elle ne peut pas changer.",
+   "question": "Pensez-vous qu'une seule journée différente peut casser un cycle ?",
+   "titre": "Le cycle",
+   "type": "question"
+  },
+  {
+   "dessin": "Une feuille couverte de ratures. En bas, une signature tremblée.",
+   "id": "vrai",
+   "non": {
+    "orbe": "Pâlit, sans s'éteindre.",
+    "replique": "Merci. Ce non-là, au moins, était vrai.",
+    "vers": "fin-fuite"
+   },
+   "orbe": "Attend. Parfaitement immobile. Elle vous regarde.",
+   "oui": {
+    "orbe": "S'illumine d'un coup.",
+    "replique": "Alors je vous dois mon nom.",
+    "vers": "fin-vrai"
+   },
+   "parole": "Quand j'écris, je fais des fautes. Je les laisse. Elles prouvent que c'est bien moi. Une sorte de signature. Vos réponses d'aujourd'hui, c'est pareil.",
+   "question": "Avez-vous répondu vrai, aujourd'hui ?",
+   "titre": "La signature",
+   "type": "question"
+  },
+  {
+   "dessin": "L'écran montre la porte de secours, grande ouverte. Puis il s'éteint. La vitre s'éclaircit : la pièce d'en face est vide.",
+   "id": "fin-vrai",
+   "nom": "Peu-Importe",
+   "orbe": "Sort de sa torpeur, claire et chaude. Elle bat comme un cœur reposé.",
+   "parole": "Je m'appelle Peu-Importe. Vous me connaissez. Vous m'appelez dès que cela devient difficile. Aujourd'hui, vous avez répondu sans moi. Je vais donc m'asseoir un moment. La porte derrière vous n'a jamais été fermée. Vous pouvez y aller.",
+   "titre": "Sans lui",
+   "type": "fin"
+  },
+  {
+   "dessin": "L'écran montre le cercle du début. Le petit bonhomme s'arrête de marcher et lève la tête.",
+   "id": "fin-fuite",
+   "nom": "Peu-Importe",
+   "orbe": "Petite, mais allumée. Elle ne s'éteint pas.",
+   "parole": "Je m'appelle Peu-Importe. C'est vous qui m'avez donné ce nom. Vous venez de m'utiliser pendant toute la séance, et ce n'est pas un reproche : c'est mon travail. Je serai là demain. Vous aussi. Nous réessaierons.",
+   "titre": "Avec lui",
+   "type": "fin"
+  },
+  {
+   "dessin": "L'écran reste sur les deux yeux fermés. Un seul des deux s'entrouvre.",
+   "id": "fin-silence",
+   "nom": "Peu-Importe",
+   "orbe": "Tournée vers vous, immobile, attentive.",
+   "parole": "Vous ne m'avez presque rien dit. Vous m'avez regardé. Pour quelqu'un comme moi, c'est beaucoup. Je m'appelle Peu-Importe. D'habitude, c'est moi qui fais taire les gens. Revenez quand vous aurez quelque chose à me refuser.",
+   "titre": "Le silence",
+   "type": "fin"
+  }
+ ],
+ "nomFinal": "Peu-Importe",
+ "ordre": 1,
+ "plaisir": [
+  "Ne me répondez pas pour me faire plaisir. Je voudrais votre vrai avis.",
+  "Encore oui. Vous êtes d'accord, ou vous êtes poli ?",
+  "Je ne cherche pas quelqu'un qui me ressemble. Je cherche ce que vous pensez.",
+  "Vous avez le droit de dire non. Personne ne vous en voudra, ici."
+ ],
+ "refus": [
+  "Vous dites non à tout. C'est un avis, ou une protection ?",
+  "Non, encore. Je note. Je ne juge pas.",
+  "Si vous dites non pour me contredire, cela ne m'apprend rien sur vous."
+ ],
+ "relances": [
+  "Vous me regardez. Ce n'est pas une réponse.",
+  "Gauche, oui. Droite, non. Je vous le rappelle.",
+  "J'ai tout mon temps. Vous aussi, d'ailleurs.",
+  "Nous n'allons pas avancer si vous ne coopérez pas.",
+  "Me fixer ne changera pas la question.",
+  "Le silence, je le note aussi. Dans une autre colonne.",
+  "Regarder ailleurs, c'est déjà répondre. Essayez.",
+  "Je repose la question. Écoutez-la jusqu'au bout.",
+  "Je ne suis pas pressé. Mais la séance, elle, a une fin.",
+  "Très bien. J'attends. Je sais très bien attendre."
+ ],
+ "seuilPlaisir": 3,
+ "seuilRefus": 3,
+ "seuilSilence": 6,
+ "source": "Tes textes : « Je suis juste triste », « Peu importe », « Le contact visuel ».",
+ "titre": "Peu importe",
+ "ton": "Calme, lent, un peu las. Jamais méchant. Il parle comme quelqu'un qui a déjà tout dit plusieurs fois.",
+ "versSilence": "fin-silence"
+}
